@@ -1,0 +1,299 @@
+/**
+ * NEXATECH SOLUTIONS - SCRIPT.JS (CORRIGIDO)
+ * Funcionalidades Interativas e Validações
+ */
+
+document.addEventListener('DOMContentLoaded', function () {
+  // ==========================================
+  // 1. INICIALIZAÇÃO E SELETORES
+  // ==========================================
+  const header = document.getElementById('main-header');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const contactForm = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const formFeedback = document.getElementById('form-feedback');
+
+  // ==========================================
+  // 2. NAVEGAÇÃO RESPONSIVA (MOBILE MENU)
+  // ==========================================
+  if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', function () {
+      const isExpanded = this.getAttribute('aria-expanded') === 'true';
+
+      this.setAttribute('aria-expanded', String(!isExpanded));
+
+      if (isExpanded) {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('mobile-menu-active');
+        this.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+      } else {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('mobile-menu-active');
+        this.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
+      }
+
+      if (typeof lucide !== 'undefined' && lucide?.createIcons) {
+        lucide.createIcons();
+      }
+    });
+
+    // Fechar menu ao clicar em links (mobile)
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('mobile-menu-active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+        if (typeof lucide !== 'undefined' && lucide?.createIcons) lucide.createIcons();
+      });
+    });
+  }
+
+  // ==========================================
+  // 3. HEADER SCROLL EFFECT
+  // ==========================================
+  window.addEventListener('scroll', function () {
+    const currentScroll = window.pageYOffset || 0;
+
+    if (!header) return;
+
+    if (currentScroll > 50) {
+      header.classList.add('header-scrolled');
+    } else {
+      header.classList.remove('header-scrolled');
+    }
+  });
+
+  // ==========================================
+  // 4. MÁSCARA DE TELEFONE (BR)
+  // (XX) XXXXX-XXXX ou (XX) XXXX-XXXX
+  // ==========================================
+  const telefoneInput = document.getElementById('telefone');
+
+  function formatPhoneBR(raw) {
+    const digits = String(raw || '').replace(/\D/g, '').slice(0, 11); // limita a 11 dígitos
+    const ddd = digits.slice(0, 2);
+    const rest = digits.slice(2);
+
+    if (!digits.length) return '';
+
+    // 11 dígitos: celular (9xxxx-xxxx), 10 dígitos: fixo (xxxx-xxxx)
+    if (rest.length >= 9) {
+      const part1 = rest.slice(0, 5);
+      const part2 = rest.slice(5, 9);
+      return `(${ddd}) ${part1}${part2 ? '-' + part2 : ''}`;
+    } else {
+      const part1 = rest.slice(0, 4);
+      const part2 = rest.slice(4, 8);
+      return `(${ddd}) ${part1}${part2 ? '-' + part2 : ''}`.trim();
+    }
+  }
+
+  if (telefoneInput) {
+    telefoneInput.addEventListener('input', function (e) {
+      const el = e.target;
+      el.value = formatPhoneBR(el.value);
+    });
+
+    // melhora experiência ao colar
+    telefoneInput.addEventListener('paste', function (e) {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text');
+      telefoneInput.value = formatPhoneBR(text);
+    });
+  }
+
+  // ==========================================
+  // 5. VALIDAÇÃO DE FORMULÁRIO
+  // ==========================================
+  if (contactForm) {
+    contactForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      clearErrors();
+      hideFeedback();
+
+      const nomeEl = document.getElementById('nome');
+      const emailEl = document.getElementById('email');
+      const telEl = document.getElementById('telefone');
+      const msgEl = document.getElementById('mensagem');
+      const privacyEl = document.getElementById('privacy-check');
+
+      const formData = {
+        nome: (nomeEl?.value || '').trim(),
+        email: (emailEl?.value || '').trim(),
+        telefone: (telEl?.value || '').trim(),
+        mensagem: (msgEl?.value || '').trim(),
+        privacy: Boolean(privacyEl?.checked),
+        timestamp: new Date().toISOString(),
+        source: window.location.href,
+        userAgent: navigator.userAgent
+      };
+
+      let hasError = false;
+
+      if (formData.nome.length < 2) {
+        showError('nome', 'Por favor, informe seu nome completo.');
+        hasError = true;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email)) {
+        showError('email', 'Por favor, informe um e-mail válido.');
+        hasError = true;
+      }
+
+      // valida por dígitos (10 ou 11 com DDD)
+      const phoneDigits = formData.telefone.replace(/\D/g, '');
+      if (!(phoneDigits.length === 10 || phoneDigits.length === 11)) {
+        showError('telefone', 'Por favor, informe um telefone válido com DDD.');
+        hasError = true;
+      }
+
+      if (formData.mensagem.length < 10) {
+        showError('mensagem', 'Por favor, escreva uma mensagem mais detalhada (mínimo 10 caracteres).');
+        hasError = true;
+      }
+
+      if (!formData.privacy) {
+        showPrivacyError('Você precisa aceitar a política de privacidade para continuar.');
+        hasError = true;
+      }
+
+      if (hasError) {
+        showFeedback('error', 'Por favor, corrija os campos destacados acima.');
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.classList.add('btn-loading');
+        submitBtn.disabled = true;
+      }
+
+      try {
+        saveToLocalStorage(formData);
+
+        // Simular delay de rede (remover em produção real)
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+
+        showFeedback('success', 'Mensagem enviada com sucesso! Entraremos em contato em breve.');
+        contactForm.reset();
+      } catch (error) {
+        console.error('Erro:', error);
+        showFeedback('error', 'Ocorreu um erro ao enviar. Tente novamente ou contate-nos pelo WhatsApp.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.classList.remove('btn-loading');
+          submitBtn.disabled = false;
+        }
+      }
+    });
+  }
+
+  // ==========================================
+  // 6. FUNÇÕES AUXILIARES
+  // ==========================================
+  function getErrorSpan(field) {
+    if (!field) return null;
+    const group = field.closest('.form-group');
+    if (!group) return null;
+    return group.querySelector('.error-message');
+  }
+
+  function showError(fieldId, message) {
+    const field = document.getElementById(fieldId);
+    if (!field) return;
+
+    const errorSpan = getErrorSpan(field);
+
+    field.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
+    field.classList.remove('border-gray-300', 'focus:border-primary', 'focus:ring-primary/20');
+
+    if (errorSpan) {
+      errorSpan.textContent = message;
+      errorSpan.classList.remove('hidden');
+    }
+  }
+
+  function showPrivacyError(message) {
+    const privacyEl = document.getElementById('privacy-check');
+    if (!privacyEl) return;
+
+    const group = privacyEl.closest('.form-group');
+    const errorSpan = group ? group.querySelector('.error-message') : null;
+
+    if (errorSpan) {
+      errorSpan.textContent = message;
+      errorSpan.classList.remove('hidden');
+    }
+  }
+
+  function clearErrors() {
+    // Limpa estilos de erro em inputs
+    const fields = document.querySelectorAll('#contact-form input, #contact-form textarea, #contact-form select');
+    fields.forEach((field) => {
+      field.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
+      field.classList.add('border-gray-300', 'focus:border-primary', 'focus:ring-primary/20');
+    });
+
+    // Esconde mensagens de erro
+    const errors = document.querySelectorAll('#contact-form .error-message');
+    errors.forEach((span) => {
+      span.classList.add('hidden');
+      // não apago o texto para evitar “layout shift” se você usa altura fixa; se quiser:
+      // span.textContent = '';
+    });
+  }
+
+  function showFeedback(type, message) {
+    if (!formFeedback) return;
+
+    formFeedback.classList.remove('hidden');
+    formFeedback.textContent = message;
+
+    // classes de estado (ajuste para o seu CSS/Tailwind)
+    formFeedback.classList.remove('text-red-600', 'text-green-600');
+    if (type === 'success') {
+      formFeedback.classList.add('text-green-600');
+    } else {
+      formFeedback.classList.add('text-red-600');
+    }
+  }
+
+  function hideFeedback() {
+    if (!formFeedback) return;
+    formFeedback.classList.add('hidden');
+    formFeedback.textContent = '';
+    formFeedback.classList.remove('text-red-600', 'text-green-600');
+  }
+
+  function saveToLocalStorage(payload) {
+    const KEY = 'nexatech_leads';
+    const leads = JSON.parse(localStorage.getItem(KEY) || '[]');
+    leads.push(payload);
+    localStorage.setItem(KEY, JSON.stringify(leads));
+  }
+
+  // ==========================================
+  // 7. Intersection Observer (opcional)
+  // (mantive aqui um esqueleto seguro, caso você use classes .reveal)
+  // ==========================================
+  const revealEls = document.querySelectorAll('.reveal');
+  if (revealEls.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal--visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealEls.forEach((el) => io.observe(el));
+  }
+});

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Meta tags essenciais para SEO e responsividade -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO: Meta tags principais otimizadas para busca orgânica -->
+    <title>NexaTech Solutions | Desenvolvimento Web, Sistemas e Automações n8n</title>
+    <meta name="description" content="NexaTech Solutions - Especialistas em criação de sites, desenvolvimento de sistemas web e automações com n8n. Transforme seu negócio com tecnologia de ponta e suporte TI especializado.">
+    <meta name="keywords" content="desenvolvimento web, criação de sites, automação n8n, sistemas web, whatsapp automation, landing pages, suporte TI, tecnologia, NexaTech">
+    <meta name="author" content="NexaTech Solutions">
+    <meta name="robots" content="index, follow">
+    
+    <!-- SEO Local: Geo-tagging para otimização regional -->
+    <meta name="geo.region" content="BR">
+    <meta name="geo.placename" content="Brasil">
+    
+    <!-- Open Graph para compartilhamento em redes sociais -->
+    <meta property="og:title" content="NexaTech Solutions | Tecnologia que Impulsiona seu Negócio">
+    <meta property="og:description" content="Soluções completas em desenvolvimento web, sistemas e automações inteligentes com n8n.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.nexatech.com.br">
+    <meta property="og:image" content="http://static.photos/technology/1200x630/42">
+    
+    <!-- Favicon e ícones (placeholder) -->
+    <link rel="icon" type="image/x-icon" href="http://static.photos/technology/200x200/1">
+    
+    <!-- Google Fonts: Inter (moderna, excelente legibilidade) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN: Framework utilitário para desenvolvimento rápido e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração personalizada do Tailwind para cores da marca -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',    /* Azul tech principal */
+                        secondary: '#0F172A',  /* Slate escuro para textos */
+                        accent: '#06B6D4',     /* Ciano para destaques */
+                        success: '#10B981',    /* Verde para sucesso */
+                        warning: '#F59E0B',    /* Amarelo para alertas */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- CSS customizado para animações e estilos específicos -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- 
+        FUTURO: Integração com Google Analytics 4 e Meta Pixel
+        Descomente e configure quando implementar remarketing:
+        
+        <script async src="https://www.googletagmanager.com/gtag/js?id=GA_TRACKING_ID"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'GA_TRACKING_ID');
+        </script>
+        
+        Meta Pixel para rastreamento de conversões:
+        <script>
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            ...
+        </script>
+    -->
+</head>
+<body class="font-sans antialiased text-gray-700 bg-white">
+    
+    <!-- 
+        HEADER: Navegação principal com menu responsivo
+        Estrutura semântica: nav dentro de header
+        Mobile-first: menu hamburger em telas pequenas
+    -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 transition-all duration-300" id="main-header">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex items-center justify-between h-20" role="navigation" aria-label="Navegação principal">
+                
+                <!-- Logo: Link para home com imagem otimizada -->
+                <a href="index.html" class="flex items-center space-x-3 group" aria-label="NexaTech Solutions - Página inicial">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center transform group-hover:scale-105 transition-transform">
+                        <i data-lucide="cpu" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold text-secondary tracking-tight">NexaTech</span>
+                        <span class="text-xs text-gray-500 font-medium">Solutions</span>
+                    </div>
+                </a>
+                
+                <!-- Menu Desktop: Links de navegação com hover effects -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#servicos" class="text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        Serviços
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#automation" class="text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        Automações
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#beneficios" class="text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        Benefícios
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#contato" class="px-6 py-3 bg-primary text-white font-semibold rounded-full hover:bg-blue-700 transform hover:scale-105 transition-all shadow-lg hover:shadow-xl">
+                        Fale Conosco
+                    </a>
+                </div>
+                
+                <!-- Botão Mobile: Hamburger menu para telas pequenas -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" aria-label="Abrir menu mobile" aria-expanded="false">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </nav>
+            
+            <!-- Menu Mobile Dropdown: Aparece apenas em mobile quando ativado -->
+            <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 py-4" role="menu">
+                <div class="flex flex-col space-y-4">
+                    <a href="#servicos" class="text-gray-600 hover:text-primary font-medium px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors">Serviços</a>
+                    <a href="#automation" class="text-gray-600 hover:text-primary font-medium px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors">Automações</a>
+                    <a href="#beneficios" class="text-gray-600 hover:text-primary font-medium px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors">Benefícios</a>
+                    <a href="#contato" class="mx-4 px-6 py-3 bg-primary text-white font-semibold rounded-full text-center hover:bg-blue-700 transition-colors">Fale Conosco</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal: Main envolve todo o conteúdo exclusivo da página -->
+    <main>
+        <!-- 
+            HERO SECTION: Primeira impressão do usuário
+            H1 principal: Keyword-rich para SEO
+            CTA (Call-to-Action) clara e visível
+            Imagem de fundo com overlay gradiente para legibilidade
+        -->
+        <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden" aria-labelledby="hero-heading">
+            <!-- Background decorativo com gradiente -->
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-cyan-50 -z-10"></div>
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 bg-accent/10 rounded-full blur-3xl"></div>
+            
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <!-- Coluna de texto: Hierarquia visual clara -->
+                    <div class="space-y-8 animate-fade-in-up">
+                        <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-4 border border-primary/20">
+                            <i data-lucide="zap" class="w-4 h-4 mr-2"></i>
+                            Tecnologia de Ponta para seu Negócio
+                        </div>
+                        
+                        <!-- H1: Principal headline com palavras-chave estratégicas -->
+                        <h1 id="hero-heading" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-secondary leading-tight">
+                            Transforme seu Negócio com <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Soluções Digitais</span> Inteligentes
+                        </h1>
+                        
+                        <p class="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-lg">
+                            Desenvolvimento web profissional, sistemas personalizados e automações n8n que reduzem custos e aumentam a produtividade da sua empresa.
+                        </p>
+                        
+                        <!-- CTAs: Duas opções para diferentes estágios do funil -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                            <a href="#contato" class="inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-bold rounded-full hover:bg-blue-700 transform hover:scale-105 transition-all shadow-lg hover:shadow-xl text-center">
+                                <i data-lucide="rocket" class="w-5 h-5 mr-2"></i>
+                                Começar Projeto
+                            </a>
+                            <a href="#servicos" class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-bold rounded-full border-2 border-primary hover:bg-blue-50 transform hover:scale-105 transition-all text-center">
+                                <i data-lucide="play-circle" class="w-5 h-5 mr-2"></i>
+                                Conhecer Serviços
+                            </a>
+                        </div>
+                        
+                        <!-- Social proof rápido: Indicadores de confiança -->
+                        <div class="flex items-center gap-4 pt-6 text-sm text-gray-500">
+                            <div class="flex -space-x-2">
+                                <img src="http://static.photos/people/100x100/1" alt="Cliente satisfeito" class="w-8 h-8 rounded-full border-2 border-white" loading="lazy">
+                                <img src="http://static.photos/people/100x100/2" alt="Cliente satisfeito" class="w-8 h-8 rounded-full border-2 border-white" loading="lazy">
+                                <img src="http://static.photos/people/100x100/3" alt="Cliente satisfeito" class="w-8 h-8 rounded-full border-2 border-white" loading="lazy">
+                            </div>
+                            <p>+150 projetos entregues com sucesso</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Coluna de imagem: Ilustração/Imagem representativa -->
+                    <div class="relative lg:pl-8 animate-fade-in-up delay-200">
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                            <!-- Placeholder de imagem tech: substituir por imagem real da equipe ou dashboard -->
+                            <img src="http://static.photos/technology/800x600/42" alt="Dashboard NexaTech Solutions - Interface moderna de automação n8n" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700" loading="eager">
+                            
+                            <!-- Badge flutuante: Destaque visual -->
+                            <div class="absolute bottom-6 left-6 bg-white/95 backdrop-blur rounded-xl p-4 shadow-lg border border-gray-100 animate-pulse-slow">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center">
+                                        <i data-lucide="check-circle" class="w-6 h-6 text-success"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-secondary">Automação Ativa</p>
+                                        <p class="text-sm text-gray-500">n8n Workflow</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            SERVIÇOS: Cards de serviços principais
+            Estrutura em grid responsivo
+            Cada card com ícone, título, descrição e link
+            H2 para SEO section
+        -->
+        <section id="servicos" class="py-20 bg-white" aria-labelledby="servicos-heading">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Cabeçalho da seção: Centralizado, com subheading -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="inline-block px-4 py-1 rounded-full bg-accent/10 text-accent font-semibold text-sm mb-4">Nossas Especialidades</span>
+                    <h2 id="servicos-heading" class="text-3xl sm:text-4xl font-bold text-secondary mb-4">Soluções Completas em Tecnologia</h2>
+                    <p class="text-lg text-gray-600">Do desenvolvimento web à automação inteligente, oferecemos tudo que sua empresa precisa para crescer no ambiente digital.</p>
+                </div>
+                
+                <!-- Grid de cards: 4 colunas em desktop, 1 em mobile -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Card 1: Sites e Landing Pages -->
+                    <article class="group bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i data-lucide="layout" class="w-7 h-7 text-primary group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-3">Sites & Landing Pages</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">Desenvolvimento de websites modernos, responsivos e otimizados para conversão. Design UX/UI focado em resultados.</p>
+                        <a href="#contato" class="inline-flex items-center text-primary font-semibold hover:gap-2 transition-all">
+                            Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </article>
+                    
+                    <!-- Card 2: Sistemas Web -->
+                    <article class="group bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-white transition-colors">
+                            <i data-lucide="database" class="w-7 h-7 text-accent group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-3">Sistemas Web</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">Aplicações web personalizadas, dashboards administrativos, ERPs e CRMs sob medida para seu negócio.</p>
+                        <a href="#contato" class="inline-flex items-center text-accent font-semibold hover:gap-2 transition-all">
+                            Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </article>
+                    
+                    <!-- Card 3: Automações n8n -->
+                    <article class="group bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-warning/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-warning group-hover:text-white transition-colors">
+                            <i data-lucide="workflow" class="w-7 h-7 text-warning group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-3">Automações n8n</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">Fluxos automáticos inteligentes: WhatsApp Business, e-mails marketing, integrações entre sistemas e bots.</p>
+                        <a href="#contato" class="inline-flex items-center text-warning font-semibold hover:gap-2 transition-all">
+                            Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </article>
+                    
+                    <!-- Card 4: Suporte TI -->
+                    <article class="group bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-success/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-success group-hover:text-white transition-colors">
+                            <i data-lucide="headphones" class="w-7 h-7 text-success group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-3">Monitoramento TI</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">Suporte técnico especializado, monitoramento 24/7 de servidores e infraestrutura cloud.</p>
+                        <a href="#contato" class="inline-flex items-center text-success font-semibold hover:gap-2 transition-all">
+                            Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            SEÇÃO DE AUTOMAÇÃO: Diferencial da empresa
+            Layout alternado (imagem + texto)
+            Foco em n8n e processos automatizados
+        -->
+        <section id="automation" class="py-20 bg-gray-50 overflow-hidden" aria-labelledby="automation-heading">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                    <!-- Imagem/Ilustração lado esquerdo -->
+                    <div class="relative order-2 lg:order-1">
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-white p-2">
+                            <img src="http://static.photos/technology/800x600/88" alt="Interface de automação n8n - Workflows visuais conectados" class="w-full h-auto rounded-xl" loading="lazy">
+                        </div>
+                        <!-- Elementos decorativos flutuantes -->
+                        <div class="absolute -top-6 -right-6 w-24 h-24 bg-primary/20 rounded-full blur-xl"></div>
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-accent/20 rounded-full blur-xl"></div>
+                    </div>
+                    
+                    <!-- Conteúdo textual lado direito -->
+                    <div class="order-1 lg:order-2 space-y-6">
+                        <span class="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-semibold text-sm">Automação Inteligente</span>
+                        <h2 id="automation-heading" class="text-3xl sm:text-4xl font-bold text-secondary leading-tight">
+                            Reduza Custos e Ganhe Eficiência com <span class="text-primary">Automações n8n</span>
+                        </h2>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Transforme tarefas manuais em processos automatizados inteligentes. Integramos WhatsApp, e-mails, APIs e sistemas diversos em workflows visuais eficientes.
+                        </p>
+                        
+                        <!-- Lista de diferenciais com ícones -->
+                        <ul class="space-y-4 mt-6">
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-success/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i data-lucide="check" class="w-4 h-4 text-success"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-secondary">Respostas Automáticas WhatsApp</h4>
+                                    <p class="text-gray-600 text-sm">Bots inteligentes que atendem clientes 24/7 com integração à base de dados</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-success/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i data-lucide="check" class="w-4 h-4 text-success"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-secondary">Fluxos de E-mail Marketing</h4>
+                                    <p class="text-gray-600 text-sm">Automação de nutrição de leads com segmentação automática</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-success/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i data-lucide="check" class="w-4 h-4 text-success"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-secondary">Integração entre Sistemas</h4>
+                                    <p class="text-gray-600 text-sm">Conecte CRM, ERP, planilhas e APIs em tempo real</p>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <a href="#contato" class="inline-flex items-center px-8 py-4 bg-secondary text-white font-bold rounded-full hover:bg-gray-800 transform hover:scale-105 transition-all shadow-lg mt-4">
+                            <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i>
+                            Consultar Automação
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            BENEFÍCIOS: Por que escolher a NexaTech
+            Grid de features com ícones grandes
+            Foco em conversão e argumentos de venda
+        -->
+        <section id="beneficios" class="py-20 bg-white" aria-labelledby="beneficios-heading">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 id="beneficios-heading" class="text-3xl sm:text-4xl font-bold text-secondary mb-4">Por que Escolher a NexaTech?</h2>
+                    <p class="text-lg text-gray-600">Compromisso com excelência técnica e resultados mensuráveis para seu negócio.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Benefício 1 -->
+                    <div class="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-gray-50 transition-colors">
+                        <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-4 transform rotate-3 hover:rotate-6 transition-transform">
+                            <i data-lucide="clock" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-2">Entrega Rápida</h3>
+                        <p class="text-gray-600">Metodologia ágil garante projetos entregues no prazo com qualidade superior.</p>
+                    </div>
+                    
+                    <!-- Benefício 2 -->
+                    <div class="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-gray-50 transition-colors">
+                        <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mb-4 transform -rotate-3 hover:-rotate-6 transition-transform">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-2">Segurança Garantida</h3>
+                        <p class="text-gray-600">Código seguro, SSL, proteção contra vulnerabilidades e backup automático.</p>
+                    </div>
+                    
+                    <!-- Benefício 3 -->
+                    <div class="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-gray-50 transition-colors">
+                        <div class="w-16 h-16 bg-warning/10 rounded-2xl flex items-center justify-center mb-4 transform rotate-3 hover:rotate-6 transition-transform">
+                            <i data-lucide="trending-up" class="w-8 h-8 text-warning"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-2">Foco em Resultados</h3>
+                        <p class="text-gray-600">Design otimizado para conversão, SEO técnico e performance máxima.</p>
+                    </div>
+                    
+                    <!-- Benefício 4 -->
+                    <div class="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-gray-50 transition-colors">
+                        <div class="w-16 h-16 bg-success/10 rounded-2xl flex items-center justify-center mb-4 transform -rotate-3 hover:-rotate-6 transition-transform">
+                            <i data-lucide="code-2" class="w-8 h-8 text-success"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-2">Código Limpo</h3>
+                        <p class="text-gray-600">Desenvolvimento seguindo as melhores práticas do mercado e documentação completa.</p>
+                    </div>
+                    
+                    <!-- Benefício 5 -->
+                    <div class="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-gray-50 transition-colors">
+                        <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-4 transform rotate-3 hover:rotate-6 transition-transform">
+                            <i data-lucide="smartphone" class="w-8 h-8 text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-2">100% Responsivo</h3>
+                        <p class="text-gray-600">Sites que funcionam perfeitamente em qualquer dispositivo: desktop, tablet ou mobile.</p>
+                    </div>
+                    
+                    <!-- Benefício 6 -->
+                    <div class="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-gray-50 transition-colors">
+                        <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center mb-4 transform -rotate-3 hover:-rotate-6 transition-transform">
+                            <i data-lucide="heart-handshake" class="w-8 h-8 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-2">Suporte Dedicado</h3>
+                        <p class="text-gray-600">Atendimento humano e especializado antes, durante e após a entrega do projeto.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            FORMULÁRIO DE CONTATO: Conversão principal
+            Validação frontend com JavaScript
+            Checkbox LGPD obrigatório
+            Estrutura preparada para integração futura
+        -->
+        <section id="contato" class="py-20 bg-gradient-to-br from-secondary to-gray-900 text-white" aria-labelledby="contato-heading">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+                    <!-- Coluna de informações -->
+                    <div class="space-y-8">
+                        <div>
+                            <span class="inline-block px-4 py-1 rounded-full bg-white/10 text-accent font-semibold text-sm mb-4">Fale Conosco</span>
+                            <h2 id="contato-heading" class="text-3xl sm:text-4xl font-bold mb-4">Vamos Transformar sua Ideia em Realidade</h2>
+                            <p class="text-gray-300 text-lg">Preencha o formulário e nossa equipe entrará em contato em até 24 horas úteis.</p>
+                        </div>
+                        
+                        <!-- Info de contato alternativa -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="mail" class="w-6 h-6 text-accent"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-400">E-mail</p>
+                                    <p class="font-semibold">contato@nexatech.com.br</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="phone" class="w-6 h-6 text-accent"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-400">Telefone/WhatsApp</p>
+                                    <p class="font-semibold">(11) 99999-9999</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="w-6 h-6 text-accent"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-400">Localização</p>
+                                    <p class="font-semibold">São Paulo, SP - Brasil</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Formulário -->
+                    <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                        <form id="contact-form" class="space-y-6" novalidate>
+                            <!-- Nome -->
+                            <div class="form-group">
+                                <label for="nome" class="block text-sm font-semibold text-gray-700 mb-2">Nome completo *</label>
+                                <input type="text" id="nome" name="nome" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-gray-800"
+                                    placeholder="Seu nome completo">
+                                <span class="error-message text-red-500 text-sm hidden">Por favor, informe seu nome.</span>
+                            </div>
+                            
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">E-mail *</label>
+                                <input type="email" id="email" name="email" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-gray-800"
+                                    placeholder="seu@email.com">
+                                <span class="error-message text-red-500 text-sm hidden">Por favor, informe um e-mail válido.</span>
+                            </div>
+                            
+                            <!-- Telefone -->
+                            <div class="form-group">
+                                <label for="telefone" class="block text-sm font-semibold text-gray-700 mb-2">Telefone/WhatsApp *</label>
+                                <input type="tel" id="telefone" name="telefone" required maxlength="15"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-gray-800"
+                                    placeholder="(11) 99999-9999">
+                                <span class="error-message text-red-500 text-sm hidden">Por favor, informe seu telefone.</span>
+                            </div>
+                            
+                            <!-- Mensagem -->
+                            <div class="form-group">
+                                <label for="mensagem" class="block text-sm font-semibold text-gray-700 mb-2">Mensagem *</label>
+                                <textarea id="mensagem" name="mensagem" required rows="4"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-gray-800 resize-none"
+                                    placeholder="Descreva seu projeto ou dúvida..."></textarea>
+                                <span class="error-message text-red-500 text-sm hidden">Por favor, escreva uma mensagem.</span>
+                            </div>
+                            
+                            <!-- Checkbox LGPD: Obrigatório para remarketing e conformidade legal -->
+                            <div class="form-group">
+                                <label class="flex items-start gap-3 cursor-pointer group">
+                                    <input type="checkbox" id="privacy-check" name="privacy" required
+                                        class="w-5 h-5 mt-0.5 rounded border-gray-300 text-primary focus:ring-primary cursor-pointer">
+                                    <span class="text-sm text-gray-600 leading-relaxed">
+                                        Li e concordo com a <a href="pages/politica-privacidade.html" target="_blank" class="text-primary hover:underline font-semibold">Política de Privacidade</a> 
+                                        e autorizo o uso dos meus dados para contato e envio de propostas. *
+                                    </span>
+                                </label>
+                                <span class="error-message text-red-500 text-sm hidden block mt-1">Você deve aceitar a Política de Privacidade para continuar.</span>
+                            </div>
+                            
+                            <!-- Botão de submit com loading state -->
+                            <button type="submit" id="submit-btn"
+                                class="w-full py-4 bg-primary text-white font-bold rounded-lg hover:bg-blue-700 transform hover:scale-[1.02] transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span>Enviar Mensagem</span>
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                            </button>
+                            
+                            <!-- Mensagem de feedback (sucesso/erro) -->
+                            <div id="form-feedback" class="hidden p-4 rounded-lg text-center font-semibold"></div>
+                            
+                            <!-- 
+                                NOTA TÉCNICA: Integrações Futuras
+                                Este formulário está preparado para receber:
+                                1. Integração com n8n: Enviar dados via webhook para automação
+                                2. Meta Pixel: Evento 'Lead' para remarketing no Facebook/Instagram
+                                3. Google Ads: Evento de conversão para campanhas pagas
+                                4. CRM: POST para API de CRM (HubSpot, Pipedrive, etc.)
+                                5. Backend PHP: Action="processa_form.php" method="POST"
+                            -->
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 
+        FOOTER: Informações legais, links e navegação secundária
+        Estrutura em grid com múltiplas colunas
+        Links obrigatórios LGPD e SEO
+    -->
+    <footer class="bg-gray-950 text-gray-300 py-12 border-t border-gray-800" role="contentinfo">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- Coluna 1: Sobre -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="cpu" class="w-6 h-6 text-primary"></i>
+                        <span class="text-xl font-bold text-white">NexaTech</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        Transformando negócios através da tecnologia. Soluções digitais inteligentes, automações e suporte técnico especializado.
+                    </p>
+                    <!-- Social links -->
+                    <div class="flex gap-4 pt-2">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors" aria-label="LinkedIn">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-white transition-colors" aria-label="GitHub">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Coluna 2: Links rápidos -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#servicos" class="hover:text-primary transition-colors">Nossos Serviços</a></li>
+                        <li><a href="#automation" class="hover:text-primary transition-colors">Automações n8n</a></li>
+                        <li><a href="#beneficios" class="hover:text-primary transition-colors">Benefícios</a></li>
+                        <li><a href="#contato" class="hover:text-primary transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Coluna 3: Serviços -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Serviços</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-primary transition-colors">Desenvolvimento Web</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Sistemas Personalizados</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Automação WhatsApp</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Suporte TI</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Coluna 4: Legal/LGPD -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="pages/politica-privacidade.html" class="hover:text-primary transition-colors">Política de Privacidade</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Termos de Uso</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">LGPD - Direitos do Titular</a></li>
+                    </ul>
+                    <p class="mt-4 text-xs text-gray-500">
+                        © 2024 NexaTech Solutions.<br>Todos os direitos reservados.<br>
+                        CNPJ: 00.000.000/0001-00
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Bottom bar -->
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+                <p>Desenvolvido com 💙 pela NexaTech Solutions | Tecnologia de Ponta</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons: Inicialização -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+    
+    <!-- JavaScript principal -->
+    <script src="js/script.js"></script>
+</body>
+</html>
