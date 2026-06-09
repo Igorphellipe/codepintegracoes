@@ -1,5 +1,5 @@
 /**
- * NEXATECH SOLUTIONS - SCRIPT.JS (CORRIGIDO)
+ * CODEINTEGRAÇÕES - SCRIPT.JS (CORRIGIDO)
  * Funcionalidades Interativas e Validações
  */
 
@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function saveToLocalStorage(payload) {
-    const KEY = 'nexatech_leads';
+    const KEY = 'codeintegrações_leads';
     const leads = JSON.parse(localStorage.getItem(KEY) || '[]');
     leads.push(payload);
     localStorage.setItem(KEY, JSON.stringify(leads));
@@ -295,5 +295,52 @@ document.addEventListener('DOMContentLoaded', function () {
     );
 
     revealEls.forEach((el) => io.observe(el));
+  }
+
+  // ==========================================
+  // 8. MANIPULAÇÃO DE CARDS DE PROJETOS
+  // Efeitos de hover e animações
+  // ==========================================
+  const projectCards = document.querySelectorAll('.project-card');
+  projectCards.forEach((card) => {
+    // Adiciona efeito suave de entrada
+    card.classList.add('animate-fade-in-up');
+    
+    // Anima ícones quando as imagens estão visíveis
+    const img = card.querySelector('img');
+    if (img) {
+      img.addEventListener('load', function() {
+        img.classList.add('loaded');
+      });
+    }
+    
+    // Suporte para botões de visualização
+    const viewBtn = card.querySelector('a[href="#"]');
+    if (viewBtn) {
+      viewBtn.addEventListener('click', function(e) {
+        // Você pode remover a prevenção padrão quando tiver URLs reais
+        // e.preventDefault();
+        // Aqui você pode adicionar um modal ou redirecionar
+      });
+    }
+  });
+
+  // Intersection Observer para animação de entrada dos cards
+  if ('IntersectionObserver' in window) {
+    const cardObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            // Adiciona delay para efeito em cascata
+            entry.target.style.animationDelay = `${index * 100}ms`;
+            entry.target.classList.add('animate-fade-in-up');
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    projectCards.forEach((card) => cardObserver.observe(card));
   }
 });

@@ -1,5 +1,5 @@
 /**
- * NEXATECH SOLUTIONS - STYLE.CSS
+ * CODEINTEGRAÇÕES - STYLE.CSS
  * Design System e Estilos Customizados
  * 
  * Este arquivo complementa o Tailwind CSS com:
@@ -296,6 +296,45 @@ input[type="checkbox"] {
 :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+}
+
+/* ============================================
+   7. CARDS DE PROJETOS
+   Estilos específicos para a seção de portfolio
+   ============================================ */
+
+/* Project card: estilo base e animações */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: all var(--transition-base);
+}
+
+.project-card:hover {
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+}
+
+/* Imagem do projeto com overlay no hover */
+.project-card img {
+    transition: transform var(--transition-base);
+}
+
+/* Animação de elevação dos cards */
+@keyframes cardLift {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(-8px);
+    }
+}
+
+.project-card:hover {
+    animation: cardLift 0.3s ease-out forwards;
 }
 
 /* Redução de movimento (respeitar preferências) */
