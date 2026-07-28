@@ -200,7 +200,7 @@ Este projeto é licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE
 ## 👥 Contato
 
 - **Email**: contato@codepintegracoes.com.br
-- **Telefone**: (11) 99999-9999
+- **Telefone**: (61) 99441-3778
 - **Website**: https://www.codepintegracoes.com.br
 - **Localização**: Valapraiso, GO - Brasil
 
