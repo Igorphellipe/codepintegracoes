@@ -13,6 +13,58 @@ document.addEventListener('DOMContentLoaded', function () {
   const contactForm = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
   const formFeedback = document.getElementById('form-feedback');
+  const contactModal = document.getElementById('contact-modal');
+  const modalTriggers = document.querySelectorAll('.contact-modal-trigger');
+  const modalCloseButtons = document.querySelectorAll('[data-modal-close]');
+  const whatsappSubmit = document.getElementById('whatsapp-submit');
+  let lastFocusedElement = null;
+
+  // ==========================================
+  // MODAL DO FORMULÁRIO
+  // ==========================================
+  function openContactModal() {
+    if (!contactModal) return;
+    lastFocusedElement = document.activeElement;
+    contactModal.classList.add('is-open');
+    contactModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    window.setTimeout(() => document.getElementById('nome')?.focus(), 320);
+  }
+
+  function closeContactModal() {
+    if (!contactModal) return;
+    contactModal.classList.remove('is-open');
+    contactModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus();
+  }
+
+  modalTriggers.forEach((trigger) => trigger.addEventListener('click', openContactModal));
+  modalCloseButtons.forEach((button) => button.addEventListener('click', closeContactModal));
+
+  document.addEventListener('keydown', (event) => {
+    if (!contactModal?.classList.contains('is-open')) return;
+
+    if (event.key === 'Escape') {
+      closeContactModal();
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      const focusable = [...contactModal.querySelectorAll('button, a[href], input, textarea, [tabindex]:not([tabindex="-1"])')]
+        .filter((element) => !element.disabled && element.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
 
   // ==========================================
   // 2. NAVEGAÇÃO RESPONSIVA (MOBILE MENU)
@@ -189,6 +241,46 @@ document.addEventListener('DOMContentLoaded', function () {
           submitBtn.disabled = false;
         }
       }
+    });
+  }
+
+  // Envio direto pelo WhatsApp com os dados preenchidos no formulário.
+  if (whatsappSubmit && contactForm) {
+    whatsappSubmit.addEventListener('click', function () {
+      clearErrors();
+      hideFeedback();
+
+      const nome = (document.getElementById('nome')?.value || '').trim();
+      const email = (document.getElementById('email')?.value || '').trim();
+      const telefone = (document.getElementById('telefone')?.value || '').trim();
+      const mensagem = (document.getElementById('mensagem')?.value || '').trim();
+      const privacy = Boolean(document.getElementById('privacy-check')?.checked);
+      let hasError = false;
+
+      if (nome.length < 2) { showError('nome', 'Por favor, informe seu nome completo.'); hasError = true; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email', 'Por favor, informe um e-mail válido.'); hasError = true; }
+      if (![10, 11].includes(telefone.replace(/\D/g, '').length)) { showError('telefone', 'Por favor, informe um telefone válido com DDD.'); hasError = true; }
+      if (mensagem.length < 10) { showError('mensagem', 'Por favor, escreva uma mensagem mais detalhada (mínimo 10 caracteres).'); hasError = true; }
+      if (!privacy) { showPrivacyError('Você precisa aceitar a política de privacidade para continuar.'); hasError = true; }
+
+      if (hasError) {
+        showFeedback('error', 'Preencha os campos destacados antes de abrir o WhatsApp.');
+        contactModal?.querySelector('.error-message:not(.hidden)')?.closest('.form-group')?.querySelector('input, textarea')?.focus();
+        return;
+      }
+
+      const text = [
+        'Olá, CodePI! Gostaria de conversar sobre um projeto.',
+        '',
+        `Nome: ${nome}`,
+        `E-mail: ${email}`,
+        `Telefone: ${telefone}`,
+        '',
+        `Mensagem: ${mensagem}`
+      ].join('\n');
+
+      saveToLocalStorage({ nome, email, telefone, mensagem, privacy, timestamp: new Date().toISOString(), source: 'WhatsApp' });
+      window.open(`https://wa.me/5561982074534?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     });
   }
 
