@@ -472,6 +472,7 @@ input[type="checkbox"] {
     position: absolute;
     inset: 0;
     background: rgba(2, 6, 23, 0.78);
+    -webkit-backdrop-filter: blur(7px);
     backdrop-filter: blur(7px);
 }
 
@@ -527,6 +528,133 @@ input[type="checkbox"] {
 }
 
 body.modal-open { overflow: hidden; }
+
+/* Modal de galeria de projetos */
+.project-gallery-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 260ms ease, visibility 260ms ease;
+}
+
+.project-gallery-modal.is-open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.project-gallery-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.82);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.project-gallery-modal__panel {
+    position: relative;
+    width: min(1000px, 100%);
+    background: #fff;
+    border-radius: 1.25rem;
+    box-shadow: 0 30px 80px rgba(2, 6, 23, 0.5);
+    overflow: hidden;
+    transform: translateY(18px) scale(0.98);
+    opacity: 0;
+    transition: transform 280ms cubic-bezier(.2,.8,.2,1), opacity 280ms ease;
+}
+
+.project-gallery-modal.is-open .project-gallery-modal__panel {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.project-gallery-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.project-gallery-modal__close {
+    flex: 0 0 auto;
+    width: 2.7rem;
+    height: 2.7rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    color: #475569;
+    background: #f1f5f9;
+    transition: color 180ms ease, background 180ms ease;
+}
+
+.project-gallery-modal__close:hover {
+    color: #fff;
+    background: var(--color-primary);
+}
+
+.project-gallery-modal__body {
+    display: grid;
+    grid-template-columns: 56px 1fr 56px;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1rem 0.5rem;
+}
+
+.project-gallery-modal__figure {
+    margin: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #0f172a;
+    min-height: 260px;
+}
+
+.project-gallery-modal__image {
+    width: 100%;
+    height: auto;
+    max-height: 72vh;
+    object-fit: contain;
+    display: block;
+    background: #0f172a;
+}
+
+.project-gallery-modal__caption {
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    color: #475569;
+    background: #fff;
+}
+
+.project-gallery-modal__nav {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: #f8fafc;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    display: grid;
+    place-items: center;
+    transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.project-gallery-modal__nav:hover {
+    transform: scale(1.05);
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.project-gallery-modal__counter {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #64748b;
+    font-weight: 600;
+    padding: 0.2rem 1rem 1rem;
+}
 
 /* Visual tecnológico da seção de contato */
 .tech-visual {
@@ -599,11 +727,15 @@ body.modal-open { overflow: hidden; }
     .contact-modal__panel { max-height: calc(100vh - 1rem); border-radius: 1rem; }
     .contact-modal__header, .contact-modal__body { padding-left: 1.1rem; padding-right: 1.1rem; }
     .contact-modal__body { max-height: calc(100vh - 7.75rem); }
+    .project-gallery-modal__body { grid-template-columns: 44px 1fr 44px; gap: 0.5rem; padding: 0.7rem 0.7rem 0.4rem; }
+    .project-gallery-modal__nav { width: 2.5rem; height: 2.5rem; }
+    .project-gallery-modal__figure { min-height: 210px; }
+    .project-gallery-modal__image { max-height: 60vh; }
     .tech-visual { min-height: 350px; }
     .tech-orbit--two { width: 290px; height: 290px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .tech-grid, .tech-core, .tech-orbit, .tech-node, .tech-status span { animation: none !important; }
-    .contact-modal, .contact-modal__panel { transition-duration: 1ms; }
+    .contact-modal, .contact-modal__panel, .project-gallery-modal, .project-gallery-modal__panel { transition-duration: 1ms; }
 }

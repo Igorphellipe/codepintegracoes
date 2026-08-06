@@ -17,7 +17,71 @@ document.addEventListener('DOMContentLoaded', function () {
   const modalTriggers = document.querySelectorAll('.contact-modal-trigger');
   const modalCloseButtons = document.querySelectorAll('[data-modal-close]');
   const whatsappSubmit = document.getElementById('whatsapp-submit');
+  const projectGalleryModal = document.getElementById('project-gallery-modal');
+  const projectGalleryTitle = document.getElementById('project-gallery-title');
+  const projectGalleryImage = document.getElementById('project-gallery-image');
+  const projectGalleryCaption = document.getElementById('project-gallery-caption');
+  const projectGalleryCounter = document.getElementById('project-gallery-counter');
+  const projectGalleryPrev = document.getElementById('project-gallery-prev');
+  const projectGalleryNext = document.getElementById('project-gallery-next');
+  const projectGalleryTriggers = document.querySelectorAll('.project-view-btn');
+  const projectGalleryCloseButtons = document.querySelectorAll('[data-project-modal-close]');
+  let activeProjectGallery = null;
+  let activeGalleryIndex = 0;
   let lastFocusedElement = null;
+
+  const projectGalleries = {
+    'gerencia-buffet': {
+      title: 'Gerencia Buffet',
+      slides: [
+        {
+          src: 'assets/projetos/gerencia-buffet/print1GerenciaBuffet.png',
+          alt: 'Gerencia Buffet - visão geral do painel',
+          caption: 'Visão geral com resumo de eventos e indicadores financeiros.'
+        },
+        {
+          src: 'assets/projetos/gerencia-buffet/print2GerenciaBuffet.png',
+          alt: 'Gerencia Buffet - calendário de eventos',
+          caption: 'Calendário mensal para organização da agenda e compromissos.'
+        }
+      ]
+    },
+    'erp-advocacia': {
+      title: 'ERP Advocacia',
+      slides: [
+        {
+          src: 'assets/projetos/erp-advocacia/print1LucianaAdvocacia.png',
+          alt: 'ERP Advocacia - dashboard do escritório',
+          caption: 'Painel executivo com resumo de clientes, processos, compromissos e saldo em aberto.'
+        },
+        {
+          src: 'assets/projetos/erp-advocacia/print2LucianaAdvocacia.png',
+          alt: 'ERP Advocacia - listagem de clientes',
+          caption: 'Tela de clientes com busca por nome ou CPF e ações rápidas de edição e exclusão.'
+        },
+        {
+          src: 'assets/projetos/erp-advocacia/print3LucianaAdvocacia.png',
+          alt: 'ERP Advocacia - gestão de processos',
+          caption: 'Gestão de processos com listagem por cliente, quantidade de casos e acesso direto.'
+        },
+        {
+          src: 'assets/projetos/erp-advocacia/print4LucianaAdvocacia.png',
+          alt: 'ERP Advocacia - agenda jurídica',
+          caption: 'Agenda jurídica em calendário com prazos, audiências e compromissos organizados por data.'
+        },
+        {
+          src: 'assets/projetos/erp-advocacia/print5LucianaAdvocacia.png',
+          alt: 'ERP Advocacia - contas a receber',
+          caption: 'Módulo financeiro com controle de vencimentos, status de pagamento e parcelas em aberto.'
+        },
+        {
+          src: 'assets/projetos/erp-advocacia/print6LucianaAdvocacia.png',
+          alt: 'ERP Advocacia - biblioteca de modelos jurídicos',
+          caption: 'Biblioteca de modelos por área do direito para acelerar a rotina jurídica.'
+        }
+      ]
+    }
+  };
 
   // ==========================================
   // MODAL DO FORMULÁRIO
@@ -39,8 +103,60 @@ document.addEventListener('DOMContentLoaded', function () {
     if (lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus();
   }
 
+  function renderProjectSlide() {
+    if (!activeProjectGallery || !projectGalleryImage || !projectGalleryCaption || !projectGalleryCounter) return;
+
+    const slide = activeProjectGallery.slides[activeGalleryIndex];
+    projectGalleryImage.src = slide.src;
+    projectGalleryImage.alt = slide.alt;
+    projectGalleryCaption.textContent = slide.caption;
+    projectGalleryCounter.textContent = `${activeGalleryIndex + 1} / ${activeProjectGallery.slides.length}`;
+  }
+
+  function openProjectGallery(projectKey) {
+    if (!projectGalleryModal || !projectGalleryTitle) return;
+    const selectedProject = projectGalleries[projectKey];
+    if (!selectedProject || !selectedProject.slides.length) return;
+
+    lastFocusedElement = document.activeElement;
+    activeProjectGallery = selectedProject;
+    activeGalleryIndex = 0;
+    projectGalleryTitle.textContent = selectedProject.title;
+    renderProjectSlide();
+    projectGalleryModal.classList.add('is-open');
+    projectGalleryModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    window.setTimeout(() => projectGalleryNext?.focus(), 260);
+  }
+
+  function closeProjectGallery() {
+    if (!projectGalleryModal) return;
+    projectGalleryModal.classList.remove('is-open');
+    projectGalleryModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    activeProjectGallery = null;
+    if (lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus();
+  }
+
+  function moveProjectSlide(step) {
+    if (!activeProjectGallery) return;
+    const total = activeProjectGallery.slides.length;
+    activeGalleryIndex = (activeGalleryIndex + step + total) % total;
+    renderProjectSlide();
+  }
+
   modalTriggers.forEach((trigger) => trigger.addEventListener('click', openContactModal));
   modalCloseButtons.forEach((button) => button.addEventListener('click', closeContactModal));
+  projectGalleryTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', function () {
+      const projectKey = trigger.getAttribute('data-project-key');
+      if (!projectKey) return;
+      openProjectGallery(projectKey);
+    });
+  });
+  projectGalleryCloseButtons.forEach((button) => button.addEventListener('click', closeProjectGallery));
+  projectGalleryPrev?.addEventListener('click', () => moveProjectSlide(-1));
+  projectGalleryNext?.addEventListener('click', () => moveProjectSlide(1));
 
   document.addEventListener('keydown', (event) => {
     if (!contactModal?.classList.contains('is-open')) return;
@@ -63,6 +179,24 @@ document.addEventListener('DOMContentLoaded', function () {
         event.preventDefault();
         first.focus();
       }
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!projectGalleryModal?.classList.contains('is-open')) return;
+
+    if (event.key === 'Escape') {
+      closeProjectGallery();
+      return;
+    }
+
+    if (event.key === 'ArrowRight') {
+      moveProjectSlide(1);
+      return;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      moveProjectSlide(-1);
     }
   });
 
@@ -407,12 +541,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     
     // Suporte para botões de visualização
-    const viewBtn = card.querySelector('a[href="#"]');
+    const viewBtn = card.querySelector('.project-view-btn');
     if (viewBtn) {
       viewBtn.addEventListener('click', function(e) {
-        // Você pode remover a prevenção padrão quando tiver URLs reais
-        // e.preventDefault();
-        // Aqui você pode adicionar um modal ou redirecionar
+        e.preventDefault();
       });
     }
   });
