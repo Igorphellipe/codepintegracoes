@@ -311,6 +311,72 @@ input[type="checkbox"] {
     transition: all var(--transition-base);
 }
 
+.project-card__media {
+    height: 9rem;
+}
+
+.project-card__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card__content p {
+    flex: 1;
+}
+
+.project-card__content a,
+.project-card__content button {
+    align-self: flex-start;
+}
+
+.project-card__cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    isolation: isolate;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    overflow: hidden;
+}
+
+.project-card__cover::before,
+.project-card__cover::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.project-card__cover::before {
+    width: 8rem;
+    height: 8rem;
+    top: -4rem;
+    right: -2rem;
+}
+
+.project-card__cover::after {
+    width: 5rem;
+    height: 5rem;
+    bottom: -2.5rem;
+    left: -1rem;
+}
+
+.project-card__cover--automation {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+}
+
+.project-card__cover--support {
+    background: linear-gradient(135deg, #0f172a, #7c3aed);
+}
+
 .project-card:hover {
     box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
 }
@@ -371,6 +437,14 @@ input[type="checkbox"] {
     h2 {
         font-size: 1.875rem;
     }
+
+    .projects-grid {
+        gap: 1rem;
+    }
+
+    .project-card__media {
+        height: 8.5rem;
+    }
 }
 
 /* Smartphones pequenos */
@@ -378,6 +452,19 @@ input[type="checkbox"] {
     .container-custom {
         padding-left: var(--spacing-xs);
         padding-right: var(--spacing-xs);
+    }
+
+    #projetos {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    #projetos > .container > .text-center {
+        margin-bottom: 2rem;
+    }
+
+    .project-card__content {
+        padding: 1rem;
     }
 }
 

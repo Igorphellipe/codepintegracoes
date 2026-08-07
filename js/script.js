@@ -80,6 +80,41 @@ document.addEventListener('DOMContentLoaded', function () {
           caption: 'Biblioteca de modelos por área do direito para acelerar a rotina jurídica.'
         }
       ]
+    },
+    'landing-page-euler': {
+      title: 'Euler Passos Buffet',
+      slides: [
+        {
+          src: 'assets/projetos/landing-page-euler/landing1.png',
+          alt: 'Euler Passos Buffet - início da landing page',
+          caption: 'Página inicial com apresentação do buffet e chamadas para orçamento.'
+        },
+        {
+          src: 'assets/projetos/landing-page-euler/landing2.png',
+          alt: 'Euler Passos Buffet - apresentação dos serviços',
+          caption: 'Seção de apresentação dos serviços e diferenciais da empresa.'
+        },
+        {
+          src: 'assets/projetos/landing-page-euler/landing3.png',
+          alt: 'Euler Passos Buffet - opções de cardápio',
+          caption: 'Apresentação visual das opções de cardápio para eventos.'
+        },
+        {
+          src: 'assets/projetos/landing-page-euler/landing4.png',
+          alt: 'Euler Passos Buffet - detalhes dos cardápios',
+          caption: 'Detalhes dos serviços e cardápios oferecidos pelo buffet.'
+        },
+        {
+          src: 'assets/projetos/landing-page-euler/landing5.png',
+          alt: 'Euler Passos Buffet - galeria de eventos',
+          caption: 'Galeria para apresentar eventos, estrutura e experiências realizadas.'
+        },
+        {
+          src: 'assets/projetos/landing-page-euler/landing6.png',
+          alt: 'Euler Passos Buffet - contato e orçamento',
+          caption: 'Seção de contato com acesso rápido aos canais de orçamento.'
+        }
+      ]
     }
   };
 
