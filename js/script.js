@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const submitBtn = document.getElementById('submit-btn');
   const formFeedback = document.getElementById('form-feedback');
   const contactModal = document.getElementById('contact-modal');
-  const modalTriggers = document.querySelectorAll('.contact-modal-trigger');
+  const modalTriggers = document.querySelectorAll('.contact-modal-trigger, a[href="#contato"]');
   const modalCloseButtons = document.querySelectorAll('[data-modal-close]');
   const whatsappSubmit = document.getElementById('whatsapp-submit');
   const projectGalleryModal = document.getElementById('project-gallery-modal');
@@ -180,7 +180,14 @@ document.addEventListener('DOMContentLoaded', function () {
     renderProjectSlide();
   }
 
-  modalTriggers.forEach((trigger) => trigger.addEventListener('click', openContactModal));
+  modalTriggers.forEach((trigger) => {
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', 'contact-modal');
+    trigger.addEventListener('click', function (event) {
+      event.preventDefault();
+      openContactModal();
+    });
+  });
   modalCloseButtons.forEach((button) => button.addEventListener('click', closeContactModal));
   projectGalleryTriggers.forEach((trigger) => {
     trigger.addEventListener('click', function () {
