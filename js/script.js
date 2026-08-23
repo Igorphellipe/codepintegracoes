@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const submitBtn = document.getElementById('submit-btn');
   const formFeedback = document.getElementById('form-feedback');
   const contactModal = document.getElementById('contact-modal');
-  const modalTriggers = document.querySelectorAll('.contact-modal-trigger');
+  const modalTriggers = document.querySelectorAll('.contact-modal-trigger, a[href="#contato"]');
   const modalCloseButtons = document.querySelectorAll('[data-modal-close]');
   const whatsappSubmit = document.getElementById('whatsapp-submit');
   const projectGalleryModal = document.getElementById('project-gallery-modal');
@@ -87,6 +87,41 @@ document.addEventListener('DOMContentLoaded', function () {
           src: 'assets/projetos/erp-advocacia/print6LucianaAdvocacia.png',
           alt: 'ERP Advocacia - biblioteca de modelos jurídicos',
           caption: 'Biblioteca de modelos por área do direito para acelerar a rotina jurídica.'
+        }
+      ]
+    },
+    'landing-page-euler': {
+      title: 'Euler Passos Buffet',
+      slides: [
+        {
+          src: 'assets/projetos/landing-page-euler/landing1.png',
+          alt: 'Euler Passos Buffet - início da landing page',
+          caption: 'Página inicial com apresentação do buffet e chamadas para orçamento.'
+        },
+        {
+          src: 'assets/projetos/landing-page-euler/landing2.png',
+          alt: 'Euler Passos Buffet - apresentação dos serviços',
+          caption: 'Seção de apresentação dos serviços e diferenciais da empresa.'
+        },
+        {
+          src: 'assets/projetos/landing-page-euler/landing3.png',
+          alt: 'Euler Passos Buffet - opções de cardápio',
+          caption: 'Apresentação visual das opções de cardápio para eventos.'
+        },
+        {
+          src: 'assets/projetos/landing-page-euler/landing4.png',
+          alt: 'Euler Passos Buffet - detalhes dos cardápios',
+          caption: 'Detalhes dos serviços e cardápios oferecidos pelo buffet.'
+        },
+        {
+          src: 'assets/projetos/landing-page-euler/landing5.png',
+          alt: 'Euler Passos Buffet - galeria de eventos',
+          caption: 'Galeria para apresentar eventos, estrutura e experiências realizadas.'
+        },
+        {
+          src: 'assets/projetos/landing-page-euler/landing6.png',
+          alt: 'Euler Passos Buffet - contato e orçamento',
+          caption: 'Seção de contato com acesso rápido aos canais de orçamento.'
         }
       ]
     }
@@ -487,7 +522,14 @@ document.addEventListener('DOMContentLoaded', function () {
     renderProjectSlide();
   }
 
-  modalTriggers.forEach((trigger) => trigger.addEventListener('click', openContactModal));
+  modalTriggers.forEach((trigger) => {
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', 'contact-modal');
+    trigger.addEventListener('click', function (event) {
+      event.preventDefault();
+      openContactModal();
+    });
+  });
   modalCloseButtons.forEach((button) => button.addEventListener('click', closeContactModal));
   projectGalleryTriggers.forEach((trigger) => {
     trigger.addEventListener('click', function () {

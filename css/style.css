@@ -718,21 +718,98 @@ input[type="checkbox"] {
     flex-direction: column;
     height: 100%;
     transition: all var(--transition-base);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: var(--radius-xl);
+}
+
+.project-card__media {
+    height: 9rem;
+}
+
+.project-card__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card__content p {
+    flex: 1;
+}
+
+.project-card__content a,
+.project-card__content button {
+    align-self: flex-start;
+}
+
+.project-card__cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    isolation: isolate;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     overflow: hidden;
 }
 
+.project-card__cover::before,
+.project-card__cover::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.project-card__cover::before {
+    width: 8rem;
+    height: 8rem;
+    top: -4rem;
+    right: -2rem;
+}
+
+.project-card__cover::after {
+    width: 5rem;
+    height: 5rem;
+    bottom: -2.5rem;
+    left: -1rem;
+}
+
+.project-card__cover--automation {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+}
+
+.project-card__cover--support {
+    background: linear-gradient(135deg, #0f172a, #7c3aed);
+}
+
 .project-card:hover {
-    border-color: rgba(0, 240, 255, 0.2);
-    box-shadow: 0 20px 50px rgba(0, 240, 255, 0.08), 0 0 30px rgba(0, 0, 0, 0.4);
-    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
 }
 
 /* Imagem do projeto com overlay no hover */
 .project-card img {
-    transition: transform var(--transition-slow);
+    transition: transform var(--transition-base);
+}
+
+/* Animação de elevação dos cards */
+@keyframes cardLift {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(-8px);
+    }
+}
+
+.project-card:hover {
+    animation: cardLift 0.3s ease-out forwards;
 }
 
 /* Redução de movimento (respeitar preferências) */
@@ -749,7 +826,88 @@ input[type="checkbox"] {
 }
 
 /* ============================================
-   11. CLASSES PARA JAVASCRIPT
+   7. MEDIA QUERIES ESPECÍFICAS
+   Ajustes finos além do Tailwind
+   ============================================ */
+
+/* Tablets */
+@media (max-width: 768px) {
+    :root {
+        --spacing-lg: 1.5rem;
+        --spacing-xl: 2rem;
+    }
+    
+    /* Ajuste de tipografia em mobile */
+    h1 {
+        font-size: 2.25rem;
+        line-height: 1.2;
+    }
+    
+    h2 {
+        font-size: 1.875rem;
+    }
+
+    .projects-grid {
+        gap: 1rem;
+    }
+
+    .project-card__media {
+        height: 8.5rem;
+    }
+}
+
+/* Smartphones pequenos */
+@media (max-width: 480px) {
+    .container-custom {
+        padding-left: var(--spacing-xs);
+        padding-right: var(--spacing-xs);
+    }
+
+    #projetos {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    #projetos > .container > .text-center {
+        margin-bottom: 2rem;
+    }
+
+    .project-card__content {
+        padding: 1rem;
+    }
+}
+
+/* Telas grandes (HD+) */
+@media (min-width: 1920px) {
+    html {
+        font-size: 18px; /* Base maior para telas grandes */
+    }
+}
+
+/* ============================================
+   8. PRINT STYLES
+   Otimização para impressão
+   ============================================ */
+@media print {
+    header, footer, .no-print {
+        display: none !important;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: black;
+    }
+    
+    a[href]::after {
+        content: " (" attr(href) ")";
+        font-size: 90%;
+        opacity: 0.8;
+    }
+}
+
+/* ============================================
+   9. CLASSES PARA JAVASCRIPT
    Estados controlados via JS
    ============================================ */
 
