@@ -1,6 +1,15 @@
 /**
- * CODEINTEGRAÇÕES - SCRIPT.JS (CORRIGIDO)
- * Funcionalidades Interativas e Validações
+ * CODEINTEGRAÇÕES - SCRIPT.JS
+ * Funcionalidades Interativas — Dark Mode Futurista
+ * 
+ * Sistemas:
+ * 1. Partículas (Canvas hero)
+ * 2. GSAP ScrollTrigger (reveal animations)
+ * 3. Contadores animados
+ * 4. Typing effect
+ * 5. Tilt 3D (cards)
+ * 6. Header glass on scroll
+ * 7. Modal / Formulário / Galeria (preservado)
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -84,7 +93,340 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   // ==========================================
-  // MODAL DO FORMULÁRIO
+  // 2. PARTICLE SYSTEM (Hero Canvas)
+  // Constellation effect with glowing particles
+  // ==========================================
+  const canvas = document.getElementById('hero-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId;
+    const PARTICLE_COUNT = 80;
+    const CONNECTION_DIST = 120;
+    let mouse = { x: -1000, y: -1000 };
+
+    function resizeCanvas() {
+      const section = canvas.closest('section');
+      if (!section) return;
+      canvas.width = section.offsetWidth;
+      canvas.height = section.offsetHeight;
+    }
+
+    function createParticles() {
+      particles = [];
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          size: Math.random() * 2 + 0.5,
+          opacity: Math.random() * 0.5 + 0.2,
+          color: Math.random() > 0.5 ? '0, 240, 255' : '168, 85, 247'
+        });
+      }
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw connections
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < CONNECTION_DIST) {
+            const opacity = (1 - dist / CONNECTION_DIST) * 0.15;
+            ctx.strokeStyle = `rgba(0, 240, 255, ${opacity})`;
+            ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw & update particles
+      for (const p of particles) {
+        // Mouse interaction
+        const mdx = p.x - mouse.x;
+        const mdy = p.y - mouse.y;
+        const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mDist < 150) {
+          const force = (150 - mDist) / 150;
+          p.vx += (mdx / mDist) * force * 0.3;
+          p.vy += (mdy / mDist) * force * 0.3;
+        }
+
+        // Friction
+        p.vx *= 0.99;
+        p.vy *= 0.99;
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // Wrap around edges
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        // Draw glow
+        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 4);
+        gradient.addColorStop(0, `rgba(${p.color}, ${p.opacity})`);
+        gradient.addColorStop(1, `rgba(${p.color}, 0)`);
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draw core
+        ctx.fillStyle = `rgba(${p.color}, ${p.opacity + 0.3})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      animId = requestAnimationFrame(drawParticles);
+    }
+
+    // Mouse tracking for particle interaction
+    const heroSection = canvas.closest('section');
+    if (heroSection) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      heroSection.addEventListener('mouseleave', () => {
+        mouse.x = -1000;
+        mouse.y = -1000;
+      });
+    }
+
+    resizeCanvas();
+    createParticles();
+    drawParticles();
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createParticles();
+    });
+  }
+
+  // ==========================================
+  // 3. TYPING EFFECT (Hero H1)
+  // ==========================================
+  const typingTarget = document.getElementById('typing-target');
+  if (typingTarget) {
+    const words = ['Soluções Digitais', 'Automações n8n', 'Sistemas Web', 'Landing Pages'];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typeSpeed = 100;
+
+    function typeEffect() {
+      const currentWord = words[wordIndex];
+
+      if (isDeleting) {
+        typingTarget.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+        typeSpeed = 50;
+      } else {
+        typingTarget.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+        typeSpeed = 120;
+      }
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        typeSpeed = 2000; // Pause at end
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        typeSpeed = 400; // Pause before next word
+      }
+
+      setTimeout(typeEffect, typeSpeed);
+    }
+
+    // Start typing after a small delay
+    setTimeout(typeEffect, 1500);
+  }
+
+  // ==========================================
+  // 4. COUNTER ANIMATION (Stats Section)
+  // ==========================================
+  const counters = document.querySelectorAll('[data-counter]');
+  let countersAnimated = false;
+
+  function animateCounters() {
+    if (countersAnimated) return;
+    countersAnimated = true;
+
+    counters.forEach((counter) => {
+      const target = parseInt(counter.getAttribute('data-counter'), 10);
+      const suffix = counter.getAttribute('data-suffix') || '';
+      const duration = 2000;
+      const startTime = performance.now();
+
+      function updateCounter(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+
+        counter.textContent = current + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        }
+      }
+
+      requestAnimationFrame(updateCounter);
+    });
+  }
+
+  // Observe counters entering viewport
+  if (counters.length && 'IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounters();
+            counterObserver.disconnect();
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    counters.forEach((el) => counterObserver.observe(el));
+  }
+
+  // ==========================================
+  // 5. TILT 3D EFFECT (Service Cards)
+  // ==========================================
+  const tiltCards = document.querySelectorAll('.tilt-card');
+  tiltCards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -8;
+      const rotateY = ((x - centerX) / centerX) * 8;
+
+      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    });
+  });
+
+  // ==========================================
+  // 6. SCROLL REVEAL ANIMATIONS
+  // Using IntersectionObserver + GSAP if available
+  // ==========================================
+  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+  if (revealElements.length && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+  }
+
+  // GSAP ScrollTrigger enhancements (if GSAP is loaded)
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Parallax orbs in hero
+    gsap.utils.toArray('.hero-orb').forEach((orb) => {
+      gsap.to(orb, {
+        y: () => Math.random() * 100 - 50,
+        scrollTrigger: {
+          trigger: orb.closest('section'),
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1
+        }
+      });
+    });
+
+    // Smooth header opacity
+    gsap.to('#main-header', {
+      scrollTrigger: {
+        trigger: 'body',
+        start: '50px top',
+        end: '100px top',
+        scrub: true,
+        onEnter: () => header?.classList.add('header-scrolled'),
+        onLeaveBack: () => header?.classList.remove('header-scrolled')
+      }
+    });
+
+    // Stagger animation for service cards
+    gsap.utils.toArray('.stagger-children').forEach((container) => {
+      const children = container.children;
+      ScrollTrigger.create({
+        trigger: container,
+        start: 'top 80%',
+        once: true,
+        onEnter: () => {
+          gsap.fromTo(
+            children,
+            { opacity: 0, y: 40 },
+            { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' }
+          );
+        }
+      });
+    });
+
+    // Parallax for tech-visual
+    const techVisual = document.querySelector('.tech-visual');
+    if (techVisual) {
+      gsap.to(techVisual, {
+        y: -20,
+        scrollTrigger: {
+          trigger: techVisual,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1
+        }
+      });
+    }
+  }
+
+  // ==========================================
+  // 7. HEADER SCROLL EFFECT (fallback if no GSAP)
+  // ==========================================
+  window.addEventListener('scroll', function () {
+    const currentScroll = window.pageYOffset || 0;
+    if (!header) return;
+
+    if (currentScroll > 50) {
+      header.classList.add('header-scrolled');
+    } else {
+      header.classList.remove('header-scrolled');
+    }
+  });
+
+  // ==========================================
+  // 8. MODAL DO FORMULÁRIO
   // ==========================================
   function openContactModal() {
     if (!contactModal) return;
@@ -201,7 +543,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // ==========================================
-  // 2. NAVEGAÇÃO RESPONSIVA (MOBILE MENU)
+  // 9. NAVEGAÇÃO RESPONSIVA (MOBILE MENU)
   // ==========================================
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', function () {
@@ -238,34 +580,17 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ==========================================
-  // 3. HEADER SCROLL EFFECT
-  // ==========================================
-  window.addEventListener('scroll', function () {
-    const currentScroll = window.pageYOffset || 0;
-
-    if (!header) return;
-
-    if (currentScroll > 50) {
-      header.classList.add('header-scrolled');
-    } else {
-      header.classList.remove('header-scrolled');
-    }
-  });
-
-  // ==========================================
-  // 4. MÁSCARA DE TELEFONE (BR)
-  // (XX) XXXXX-XXXX ou (XX) XXXX-XXXX
+  // 10. MÁSCARA DE TELEFONE (BR)
   // ==========================================
   const telefoneInput = document.getElementById('telefone');
 
   function formatPhoneBR(raw) {
-    const digits = String(raw || '').replace(/\D/g, '').slice(0, 11); // limita a 11 dígitos
+    const digits = String(raw || '').replace(/\D/g, '').slice(0, 11);
     const ddd = digits.slice(0, 2);
     const rest = digits.slice(2);
 
     if (!digits.length) return '';
 
-    // 11 dígitos: celular (9xxxx-xxxx), 10 dígitos: fixo (xxxx-xxxx)
     if (rest.length >= 9) {
       const part1 = rest.slice(0, 5);
       const part2 = rest.slice(5, 9);
@@ -283,7 +608,6 @@ document.addEventListener('DOMContentLoaded', function () {
       el.value = formatPhoneBR(el.value);
     });
 
-    // melhora experiência ao colar
     telefoneInput.addEventListener('paste', function (e) {
       e.preventDefault();
       const text = (e.clipboardData || window.clipboardData).getData('text');
@@ -292,7 +616,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ==========================================
-  // 5. VALIDAÇÃO DE FORMULÁRIO
+  // 11. VALIDAÇÃO DE FORMULÁRIO
   // ==========================================
   if (contactForm) {
     contactForm.addEventListener('submit', async function (e) {
@@ -331,7 +655,6 @@ document.addEventListener('DOMContentLoaded', function () {
         hasError = true;
       }
 
-      // valida por dígitos (10 ou 11 com DDD)
       const phoneDigits = formData.telefone.replace(/\D/g, '');
       if (!(phoneDigits.length === 10 || phoneDigits.length === 11)) {
         showError('telefone', 'Por favor, informe um telefone válido com DDD.');
@@ -419,7 +742,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ==========================================
-  // 6. FUNÇÕES AUXILIARES
+  // 12. FUNÇÕES AUXILIARES
   // ==========================================
   function getErrorSpan(field) {
     if (!field) return null;
@@ -435,7 +758,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const errorSpan = getErrorSpan(field);
 
     field.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
-    field.classList.remove('border-gray-300', 'focus:border-primary', 'focus:ring-primary/20');
+    field.classList.remove('border-white/10', 'focus:border-neon-cyan', 'focus:ring-neon-cyan/20');
 
     if (errorSpan) {
       errorSpan.textContent = message;
@@ -457,19 +780,15 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function clearErrors() {
-    // Limpa estilos de erro em inputs
     const fields = document.querySelectorAll('#contact-form input, #contact-form textarea, #contact-form select');
     fields.forEach((field) => {
       field.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
-      field.classList.add('border-gray-300', 'focus:border-primary', 'focus:ring-primary/20');
+      field.classList.add('border-white/10', 'focus:border-neon-cyan', 'focus:ring-neon-cyan/20');
     });
 
-    // Esconde mensagens de erro
     const errors = document.querySelectorAll('#contact-form .error-message');
     errors.forEach((span) => {
       span.classList.add('hidden');
-      // não apago o texto para evitar “layout shift” se você usa altura fixa; se quiser:
-      // span.textContent = '';
     });
   }
 
@@ -479,12 +798,11 @@ document.addEventListener('DOMContentLoaded', function () {
     formFeedback.classList.remove('hidden');
     formFeedback.textContent = message;
 
-    // classes de estado (ajuste para o seu CSS/Tailwind)
-    formFeedback.classList.remove('text-red-600', 'text-green-600');
+    formFeedback.classList.remove('text-red-400', 'text-green-400');
     if (type === 'success') {
-      formFeedback.classList.add('text-green-600');
+      formFeedback.classList.add('text-green-400');
     } else {
-      formFeedback.classList.add('text-red-600');
+      formFeedback.classList.add('text-red-400');
     }
   }
 
@@ -492,7 +810,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!formFeedback) return;
     formFeedback.classList.add('hidden');
     formFeedback.textContent = '';
-    formFeedback.classList.remove('text-red-600', 'text-green-600');
+    formFeedback.classList.remove('text-red-400', 'text-green-400');
   }
 
   function saveToLocalStorage(payload) {
@@ -503,68 +821,22 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ==========================================
-  // 7. Intersection Observer (opcional)
-  // (mantive aqui um esqueleto seguro, caso você use classes .reveal)
+  // 13. SMOOTH SCROLL ENHANCEMENT
   // ==========================================
-  const revealEls = document.querySelectorAll('.reveal');
-  if (revealEls.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('reveal--visible');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealEls.forEach((el) => io.observe(el));
-  }
-
-  // ==========================================
-  // 8. MANIPULAÇÃO DE CARDS DE PROJETOS
-  // Efeitos de hover e animações
-  // ==========================================
-  const projectCards = document.querySelectorAll('.project-card');
-  projectCards.forEach((card) => {
-    // Adiciona efeito suave de entrada
-    card.classList.add('animate-fade-in-up');
-    
-    // Anima ícones quando as imagens estão visíveis
-    const img = card.querySelector('img');
-    if (img) {
-      img.addEventListener('load', function() {
-        img.classList.add('loaded');
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (!target) return;
+      e.preventDefault();
+      const headerOffset = 80;
+      const elementPosition = target.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
       });
-    }
-    
-    // Suporte para botões de visualização
-    const viewBtn = card.querySelector('.project-view-btn');
-    if (viewBtn) {
-      viewBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-      });
-    }
+    });
   });
-
-  // Intersection Observer para animação de entrada dos cards
-  if ('IntersectionObserver' in window) {
-    const cardObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry, index) => {
-          if (entry.isIntersecting) {
-            // Adiciona delay para efeito em cascata
-            entry.target.style.animationDelay = `${index * 100}ms`;
-            entry.target.classList.add('animate-fade-in-up');
-            cardObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    projectCards.forEach((card) => cardObserver.observe(card));
-  }
 });

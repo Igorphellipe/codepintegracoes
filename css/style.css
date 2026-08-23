@@ -1,61 +1,82 @@
 /**
  * CODEINTEGRAÇÕES - STYLE.CSS
- * Design System e Estilos Customizados
+ * Design System Futurista — Dark Mode + Neon
  * 
  * Este arquivo complementa o Tailwind CSS com:
- * - Variáveis CSS (design tokens)
- * - Animações customizadas
+ * - Variáveis CSS (design tokens dark/neon)
+ * - Animações cinematográficas customizadas
+ * - Glassmorphism, glow effects, partículas
  * - Estilos específicos de componentes
  * - Utilitários extras
  */
 
 /* ============================================
    1. VARIÁVEIS GLOBAIS (DESIGN TOKENS)
-   Facilita manutenção e consistência visual
+   Paleta dark-mode futurista com neons
    ============================================ */
 :root {
-    /* Paleta de cores principal */
-    --color-primary: #2563EB;
-    --color-primary-dark: #1D4ED8;
-    --color-primary-light: #3B82F6;
-    
-    /* Cores secundárias */
-    --color-accent: #06B6D4;
-    --color-secondary: #0F172A;
-    
+    /* Paleta de fundo escuro */
+    --color-bg-deep: #06060b;
+    --color-bg-base: #0a0a12;
+    --color-bg-surface: #10101a;
+    --color-bg-card: rgba(255, 255, 255, 0.04);
+    --color-bg-card-hover: rgba(255, 255, 255, 0.08);
+
+    /* Neons principais */
+    --color-neon-cyan: #00f0ff;
+    --color-neon-violet: #a855f7;
+    --color-neon-blue: #3b82f6;
+    --color-neon-green: #34d399;
+    --color-neon-amber: #fbbf24;
+    --color-neon-pink: #f472b6;
+
+    /* Primary/Accent mapeados */
+    --color-primary: #00f0ff;
+    --color-primary-dark: #00c4d6;
+    --color-primary-light: #67e8f9;
+    --color-accent: #a855f7;
+    --color-secondary: #e2e8f0;
+
     /* Cores de feedback */
-    --color-success: #10B981;
-    --color-warning: #F59E0B;
-    --color-error: #EF4444;
-    
-    /* Escala de cinzas */
-    --color-gray-50: #F9FAFB;
-    --color-gray-100: #F3F4F6;
-    --color-gray-600: #4B5563;
-    --color-gray-800: #1F2937;
-    --color-gray-900: #111827;
-    
+    --color-success: #34d399;
+    --color-warning: #fbbf24;
+    --color-error: #f87171;
+
+    /* Texto */
+    --color-text-primary: #f1f5f9;
+    --color-text-secondary: #94a3b8;
+    --color-text-muted: #64748b;
+
+    /* Bordas glass */
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-hover: rgba(0, 240, 255, 0.3);
+
     /* Tipografia */
-    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    
+    --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
     /* Espaçamentos */
-    --spacing-xs: 0.5rem;   /* 8px */
-    --spacing-sm: 1rem;     /* 16px */
-    --spacing-md: 1.5rem;   /* 24px */
-    --spacing-lg: 2rem;     /* 32px */
-    --spacing-xl: 3rem;     /* 48px */
-    
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
     /* Bordas e sombras */
     --radius-sm: 0.5rem;
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
     --radius-full: 9999px;
-    
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-    
+
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.6);
+    --shadow-neon: 0 0 20px rgba(0, 240, 255, 0.15), 0 0 40px rgba(0, 240, 255, 0.05);
+    --shadow-neon-strong: 0 0 30px rgba(0, 240, 255, 0.3), 0 0 60px rgba(0, 240, 255, 0.1);
+    --shadow-violet: 0 0 20px rgba(168, 85, 247, 0.15), 0 0 40px rgba(168, 85, 247, 0.05);
+
     /* Animações */
     --transition-fast: 150ms ease-in-out;
     --transition-base: 300ms ease-in-out;
@@ -73,44 +94,66 @@
 }
 
 html {
-    scroll-behavior: smooth; /* Rolagem suave para âncoras */
+    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-    font-family: var(--font-primary);
+    font-family: var(--font-body);
     line-height: 1.6;
-    color: var(--color-gray-800);
+    color: var(--color-text-primary);
+    background: var(--color-bg-deep);
     overflow-x: hidden;
 }
 
-/* Seleção de texto customizada */
-::selection {
-    background-color: var(--color-primary);
-    color: white;
+/* Headings com fonte futurista */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
 }
 
-/* Scrollbar customizada (Webkit) */
+/* Seleção de texto neon */
+::selection {
+    background-color: rgba(0, 240, 255, 0.3);
+    color: #fff;
+}
+
+/* Scrollbar customizada neon */
 ::-webkit-scrollbar {
-    width: 10px;
+    width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--color-gray-100);
+    background: var(--color-bg-deep);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--color-primary);
+    background: linear-gradient(180deg, var(--color-neon-cyan), var(--color-neon-violet));
     border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-primary-dark);
+    background: linear-gradient(180deg, var(--color-neon-cyan), var(--color-neon-blue));
 }
 
 /* ============================================
-   3. ANIMAÇÕES CSS
+   3. BACKGROUND — Grid de circuito animado
+   Pattern sutil atrás de todo o site
+   ============================================ */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(0, 240, 255, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* ============================================
+   4. ANIMAÇÕES CSS
    Performance: usar transform e opacity
    ============================================ */
 
@@ -118,7 +161,7 @@ body {
 @keyframes fadeInUp {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(40px);
     }
     to {
         opacity: 1;
@@ -130,25 +173,91 @@ body {
     animation: fadeInUp 0.8s ease-out forwards;
 }
 
+/* Fade in from left */
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Fade in from right */
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scale in */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 /* Delay para animações em cascata */
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
 
-/* Pulse suave para elementos de destaque */
-@keyframes pulseSlow {
+/* Glow pulse: pulsação neon suave */
+@keyframes glowPulse {
     0%, 100% {
-        opacity: 1;
-        transform: scale(1);
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.1), 0 0 40px rgba(0, 240, 255, 0.05);
     }
     50% {
-        opacity: 0.8;
-        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(0, 240, 255, 0.25), 0 0 60px rgba(0, 240, 255, 0.1);
     }
 }
 
-.animate-pulse-slow {
-    animation: pulseSlow 3s ease-in-out infinite;
+.animate-glow-pulse {
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* Float: flutuação suave */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Shimmer: brilho deslizante */
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+.animate-shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 240, 255, 0.1) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
 }
 
 /* Gradient flow para backgrounds */
@@ -160,20 +269,114 @@ body {
 
 .animate-gradient {
     background-size: 200% 200%;
-    animation: gradientFlow 15s ease infinite;
+    animation: gradientFlow 8s ease infinite;
+}
+
+/* Pulse suave para elementos de destaque */
+@keyframes pulseSlow {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.85;
+        transform: scale(1.03);
+    }
+}
+
+.animate-pulse-slow {
+    animation: pulseSlow 3s ease-in-out infinite;
+}
+
+/* Rotate continuous */
+@keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Border gradient animation */
+@keyframes borderGlow {
+    0%, 100% {
+        border-color: rgba(0, 240, 255, 0.2);
+    }
+    50% {
+        border-color: rgba(0, 240, 255, 0.5);
+    }
+}
+
+/* Typing cursor blink */
+@keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    background: var(--color-neon-cyan);
+    margin-left: 4px;
+    animation: cursorBlink 0.8s step-end infinite;
+    vertical-align: text-bottom;
+    box-shadow: 0 0 8px var(--color-neon-cyan);
 }
 
 /* ============================================
-   4. COMPONENTES REUTILIZÁVEIS
+   5. COMPONENTES REUTILIZÁVEIS
    Classes utilitárias específicas
    ============================================ */
 
 /* Glassmorphism: efeito de vidro fosco */
 .glass {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-strong {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Glass card: usado para cards de serviço e benefícios */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), transparent 50%, rgba(168, 85, 247, 0.1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    pointer-events: none;
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(0, 240, 255, 0.15);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-neon);
+}
+
+.glass-card:hover::before {
+    opacity: 1;
 }
 
 /* Hover lift: elevação no hover */
@@ -183,12 +386,19 @@ body {
 
 .hover-lift:hover {
     transform: translateY(-5px);
-    box-shadow: var(--shadow-xl);
+    box-shadow: var(--shadow-neon);
 }
 
-/* Text gradient: texto com gradiente */
+/* Text gradient neon */
 .text-gradient {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    background: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-gradient-cyan {
+    background: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-blue));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -204,15 +414,213 @@ body {
     padding-right: var(--spacing-sm);
 }
 
+/* Neon button */
+.btn-neon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 2rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    letter-spacing: 0.02em;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-blue));
+    color: var(--color-bg-deep);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2), 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+}
+
+.btn-neon:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn-neon-outline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 2rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    letter-spacing: 0.02em;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--color-neon-cyan);
+    border: 2px solid rgba(0, 240, 255, 0.4);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-decoration: none;
+}
+
+.btn-neon-outline:hover {
+    background: rgba(0, 240, 255, 0.08);
+    border-color: var(--color-neon-cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+}
+
+/* Neon icon container */
+.icon-neon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-base);
+}
+
+.icon-neon-cyan {
+    background: rgba(0, 240, 255, 0.08);
+    color: var(--color-neon-cyan);
+    box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+.icon-neon-violet {
+    background: rgba(168, 85, 247, 0.08);
+    color: var(--color-neon-violet);
+    box-shadow: inset 0 0 20px rgba(168, 85, 247, 0.05);
+}
+
+.icon-neon-green {
+    background: rgba(52, 211, 153, 0.08);
+    color: var(--color-neon-green);
+    box-shadow: inset 0 0 20px rgba(52, 211, 153, 0.05);
+}
+
+.icon-neon-amber {
+    background: rgba(251, 191, 36, 0.08);
+    color: var(--color-neon-amber);
+    box-shadow: inset 0 0 20px rgba(251, 191, 36, 0.05);
+}
+
+.icon-neon-pink {
+    background: rgba(244, 114, 182, 0.08);
+    color: var(--color-neon-pink);
+    box-shadow: inset 0 0 20px rgba(244, 114, 182, 0.05);
+}
+
+.icon-neon-blue {
+    background: rgba(59, 130, 246, 0.08);
+    color: var(--color-neon-blue);
+    box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.05);
+}
+
+/* Section divider glow line */
+.section-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-neon-cyan), var(--color-neon-violet));
+    border-radius: var(--radius-full);
+    margin: 0 auto;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+/* Badge neon */
+.badge-neon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: rgba(0, 240, 255, 0.08);
+    color: var(--color-neon-cyan);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
 /* ============================================
-   5. FORMULÁRIOS E ESTADOS
+   6. HERO — Particle Canvas & Effects
+   ============================================ */
+#hero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Hero gradient orbs */
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.hero-orb--cyan {
+    background: rgba(0, 240, 255, 0.12);
+}
+
+.hero-orb--violet {
+    background: rgba(168, 85, 247, 0.1);
+}
+
+.hero-orb--blue {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+/* ============================================
+   7. STATS / COUNTER SECTION
+   ============================================ */
+.stat-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    position: relative;
+}
+
+.stat-card::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.2), transparent);
+}
+
+.stat-card:last-child::after {
+    display: none;
+}
+
+.stat-number {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   8. FORMULÁRIOS E ESTADOS
    Validação visual e interações
    ============================================ */
 
-/* Estado de foco nos inputs */
+/* Estado de foco nos inputs — dark theme */
 input:focus, textarea:focus, select:focus {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
 }
 
 /* Estados de validação */
@@ -228,7 +636,7 @@ input:focus, textarea:focus, select:focus {
 
 /* Checkbox customizado estilizado */
 input[type="checkbox"] {
-    accent-color: var(--color-primary);
+    accent-color: var(--color-neon-cyan);
     cursor: pointer;
 }
 
@@ -260,19 +668,19 @@ input[type="checkbox"] {
 
 /* Mensagens de feedback do formulário */
 .form-success {
-    background-color: rgba(16, 185, 129, 0.1);
+    background-color: rgba(52, 211, 153, 0.1);
     color: var(--color-success);
     border: 1px solid var(--color-success);
 }
 
 .form-error {
-    background-color: rgba(239, 68, 68, 0.1);
+    background-color: rgba(248, 113, 113, 0.1);
     color: var(--color-error);
     border: 1px solid var(--color-error);
 }
 
 /* ============================================
-   6. UTILITÁRIOS DE ACESSIBILIDADE
+   9. UTILITÁRIOS DE ACESSIBILIDADE
    ARIA e foco visível
    ============================================ */
 
@@ -281,11 +689,12 @@ input[type="checkbox"] {
     position: absolute;
     top: -40px;
     left: 0;
-    background: var(--color-primary);
-    color: white;
+    background: var(--color-neon-cyan);
+    color: var(--color-bg-deep);
     padding: 8px;
     text-decoration: none;
     z-index: 100;
+    font-weight: 700;
 }
 
 .skip-link:focus {
@@ -294,12 +703,12 @@ input[type="checkbox"] {
 
 /* Focus visible: estilo de foco claro */
 :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-neon-cyan);
     outline-offset: 2px;
 }
 
 /* ============================================
-   7. CARDS DE PROJETOS
+   10. CARDS DE PROJETOS
    Estilos específicos para a seção de portfolio
    ============================================ */
 
@@ -309,32 +718,21 @@ input[type="checkbox"] {
     flex-direction: column;
     height: 100%;
     transition: all var(--transition-base);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
 }
 
 .project-card:hover {
-    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+    border-color: rgba(0, 240, 255, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 240, 255, 0.08), 0 0 30px rgba(0, 0, 0, 0.4);
+    transform: translateY(-6px);
 }
 
 /* Imagem do projeto com overlay no hover */
 .project-card img {
-    transition: transform var(--transition-base);
-}
-
-/* Animação de elevação dos cards */
-@keyframes cardLift {
-    0% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-8px);
-    }
-    100% {
-        transform: translateY(-8px);
-    }
-}
-
-.project-card:hover {
-    animation: cardLift 0.3s ease-out forwards;
+    transition: transform var(--transition-slow);
 }
 
 /* Redução de movimento (respeitar preferências) */
@@ -344,81 +742,23 @@ input[type="checkbox"] {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-    
+
     html {
         scroll-behavior: auto;
     }
 }
 
 /* ============================================
-   7. MEDIA QUERIES ESPECÍFICAS
-   Ajustes finos além do Tailwind
-   ============================================ */
-
-/* Tablets */
-@media (max-width: 768px) {
-    :root {
-        --spacing-lg: 1.5rem;
-        --spacing-xl: 2rem;
-    }
-    
-    /* Ajuste de tipografia em mobile */
-    h1 {
-        font-size: 2.25rem;
-        line-height: 1.2;
-    }
-    
-    h2 {
-        font-size: 1.875rem;
-    }
-}
-
-/* Smartphones pequenos */
-@media (max-width: 480px) {
-    .container-custom {
-        padding-left: var(--spacing-xs);
-        padding-right: var(--spacing-xs);
-    }
-}
-
-/* Telas grandes (HD+) */
-@media (min-width: 1920px) {
-    html {
-        font-size: 18px; /* Base maior para telas grandes */
-    }
-}
-
-/* ============================================
-   8. PRINT STYLES
-   Otimização para impressão
-   ============================================ */
-@media print {
-    header, footer, .no-print {
-        display: none !important;
-    }
-    
-    body {
-        font-size: 12pt;
-        line-height: 1.5;
-        color: black;
-    }
-    
-    a[href]::after {
-        content: " (" attr(href) ")";
-        font-size: 90%;
-        opacity: 0.8;
-    }
-}
-
-/* ============================================
-   9. CLASSES PARA JAVASCRIPT
+   11. CLASSES PARA JAVASCRIPT
    Estados controlados via JS
    ============================================ */
 
-/* Header scroll state */
+/* Header scroll state — glass effect */
 .header-scrolled {
-    box-shadow: var(--shadow-md);
-    background-color: rgba(255, 255, 255, 0.98);
+    background: rgba(6, 6, 11, 0.85) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    box-shadow: 0 1px 0 rgba(0, 240, 255, 0.1), 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
 /* Menu mobile ativo */
@@ -441,8 +781,8 @@ input[type="checkbox"] {
 /* Intersection Observer: elementos revelados */
 .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s ease-out;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.active {
@@ -450,7 +790,50 @@ input[type="checkbox"] {
     transform: translateY(0);
 }
 
-/* Modal do formulário de contato */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.85);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-scale.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Stagger delays for children */
+.stagger-children > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-children > *:nth-child(2) { transition-delay: 100ms; }
+.stagger-children > *:nth-child(3) { transition-delay: 200ms; }
+.stagger-children > *:nth-child(4) { transition-delay: 300ms; }
+.stagger-children > *:nth-child(5) { transition-delay: 400ms; }
+.stagger-children > *:nth-child(6) { transition-delay: 500ms; }
+
+/* ============================================
+   12. MODAL DO FORMULÁRIO DE CONTATO
+   ============================================ */
 .contact-modal {
     position: fixed;
     inset: 0;
@@ -471,9 +854,9 @@ input[type="checkbox"] {
 .contact-modal__backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(2, 6, 23, 0.78);
-    -webkit-backdrop-filter: blur(7px);
-    backdrop-filter: blur(7px);
+    background: rgba(2, 2, 8, 0.85);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
 }
 
 .contact-modal__panel {
@@ -481,9 +864,10 @@ input[type="checkbox"] {
     width: min(760px, 100%);
     max-height: calc(100vh - 2rem);
     overflow: hidden;
-    background: #fff;
+    background: var(--color-bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 1.25rem;
-    box-shadow: 0 30px 80px rgba(2, 6, 23, 0.45);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 240, 255, 0.05);
     opacity: 0;
     transform: translateY(24px) scale(0.98);
     transition: opacity 320ms ease, transform 320ms cubic-bezier(.2,.8,.2,1);
@@ -500,7 +884,7 @@ input[type="checkbox"] {
     justify-content: space-between;
     gap: 1rem;
     padding: 1.5rem 1.75rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .contact-modal__body {
@@ -515,21 +899,26 @@ input[type="checkbox"] {
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    color: #475569;
-    background: #f1f5f9;
+    color: var(--color-text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 999px;
-    transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+    cursor: pointer;
+    transition: color 180ms ease, background 180ms ease, transform 180ms ease, border-color 180ms ease;
 }
 
 .contact-modal__close:hover {
-    color: #fff;
-    background: var(--color-primary);
+    color: var(--color-bg-deep);
+    background: var(--color-neon-cyan);
+    border-color: var(--color-neon-cyan);
     transform: rotate(6deg);
 }
 
 body.modal-open { overflow: hidden; }
 
-/* Modal de galeria de projetos */
+/* ============================================
+   13. MODAL DE GALERIA DE PROJETOS
+   ============================================ */
 .project-gallery-modal {
     position: fixed;
     inset: 0;
@@ -550,17 +939,18 @@ body.modal-open { overflow: hidden; }
 .project-gallery-modal__backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(2, 6, 23, 0.82);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    background: rgba(2, 2, 8, 0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
 }
 
 .project-gallery-modal__panel {
     position: relative;
     width: min(1000px, 100%);
-    background: #fff;
+    background: var(--color-bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 1.25rem;
-    box-shadow: 0 30px 80px rgba(2, 6, 23, 0.5);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
     overflow: hidden;
     transform: translateY(18px) scale(0.98);
     opacity: 0;
@@ -578,7 +968,7 @@ body.modal-open { overflow: hidden; }
     justify-content: space-between;
     gap: 1rem;
     padding: 1.2rem 1.4rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .project-gallery-modal__close {
@@ -588,14 +978,17 @@ body.modal-open { overflow: hidden; }
     display: grid;
     place-items: center;
     border-radius: 999px;
-    color: #475569;
-    background: #f1f5f9;
-    transition: color 180ms ease, background 180ms ease;
+    color: var(--color-text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
 }
 
 .project-gallery-modal__close:hover {
-    color: #fff;
-    background: var(--color-primary);
+    color: var(--color-bg-deep);
+    background: var(--color-neon-cyan);
+    border-color: var(--color-neon-cyan);
 }
 
 .project-gallery-modal__body {
@@ -610,7 +1003,7 @@ body.modal-open { overflow: hidden; }
     margin: 0;
     border-radius: 1rem;
     overflow: hidden;
-    background: #0f172a;
+    background: var(--color-bg-deep);
     min-height: 260px;
 }
 
@@ -620,57 +1013,61 @@ body.modal-open { overflow: hidden; }
     max-height: 72vh;
     object-fit: contain;
     display: block;
-    background: #0f172a;
+    background: var(--color-bg-deep);
 }
 
 .project-gallery-modal__caption {
     padding: 0.85rem 1rem;
     font-size: 0.95rem;
-    color: #475569;
-    background: #fff;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-surface);
 }
 
 .project-gallery-modal__nav {
     width: 3rem;
     height: 3rem;
     border-radius: 999px;
-    background: #f8fafc;
-    color: #1e293b;
-    border: 1px solid #e2e8f0;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     display: grid;
     place-items: center;
-    transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+    cursor: pointer;
+    transition: transform 180ms ease, background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
 .project-gallery-modal__nav:hover {
     transform: scale(1.05);
-    background: var(--color-primary);
-    color: #fff;
+    background: var(--color-neon-cyan);
+    color: var(--color-bg-deep);
+    border-color: var(--color-neon-cyan);
 }
 
 .project-gallery-modal__counter {
     text-align: center;
     font-size: 0.9rem;
-    color: #64748b;
+    color: var(--color-text-muted);
     font-weight: 600;
     padding: 0.2rem 1rem 1rem;
 }
 
-/* Visual tecnológico da seção de contato */
+/* ============================================
+   14. VISUAL TECNOLÓGICO — Seção contato
+   ============================================ */
 .tech-visual {
     position: relative;
     min-height: 394px;
     overflow: hidden;
-    border: 1px solid rgba(6, 182, 212, 0.24);
+    border: 1px solid rgba(0, 240, 255, 0.15);
     border-radius: 1.5rem;
-    background: radial-gradient(circle at center, rgba(37, 99, 235, 0.22), transparent 42%), rgba(15, 23, 42, 0.38);
-    box-shadow: inset 0 0 70px rgba(6, 182, 212, 0.05), 0 24px 60px rgba(2, 6, 23, 0.3);
+    background: radial-gradient(circle at center, rgba(0, 240, 255, 0.08), transparent 42%), rgba(10, 10, 18, 0.6);
+    box-shadow: inset 0 0 70px rgba(0, 240, 255, 0.03), 0 24px 60px rgba(0, 0, 0, 0.4);
 }
 
 .tech-grid {
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(rgba(6,182,212,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,.1) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(0,240,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,.06) 1px, transparent 1px);
     background-size: 38px 38px;
     mask-image: radial-gradient(circle, black 25%, transparent 78%);
     animation: techGrid 7s linear infinite;
@@ -683,11 +1080,11 @@ body.modal-open { overflow: hidden; }
     place-items: center;
     width: 112px;
     height: 112px;
-    color: #67e8f9;
-    border: 1px solid rgba(103,232,249,.65);
+    color: var(--color-neon-cyan);
+    border: 1px solid rgba(0,240,255,.5);
     border-radius: 28px;
-    background: linear-gradient(145deg, rgba(37,99,235,.8), rgba(8,47,73,.85));
-    box-shadow: 0 0 50px rgba(6,182,212,.35), inset 0 0 24px rgba(255,255,255,.12);
+    background: linear-gradient(145deg, rgba(0,240,255,.15), rgba(10,10,18,.85));
+    box-shadow: 0 0 50px rgba(0,240,255,.2), inset 0 0 24px rgba(255,255,255,.05);
     transform: translate(-50%, -50%) rotate(45deg);
     animation: corePulse 3s ease-in-out infinite;
 }
@@ -697,7 +1094,7 @@ body.modal-open { overflow: hidden; }
 .tech-orbit {
     position: absolute;
     inset: 50% auto auto 50%;
-    border: 1px dashed rgba(96, 165, 250, .45);
+    border: 1px dashed rgba(0, 240, 255, .25);
     border-radius: 50%;
     transform: translate(-50%, -50%);
     animation: orbitSpin 12s linear infinite;
@@ -705,23 +1102,94 @@ body.modal-open { overflow: hidden; }
 
 .tech-orbit--one { width: 240px; height: 240px; }
 .tech-orbit--two { width: 340px; height: 340px; animation-direction: reverse; animation-duration: 18s; }
-.tech-orbit span { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 16px #22d3ee; }
-.tech-orbit--two span { top: 50%; left: -5px; background: #60a5fa; }
+.tech-orbit span { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--color-neon-cyan); box-shadow: 0 0 16px var(--color-neon-cyan); }
+.tech-orbit--two span { top: 50%; left: -5px; background: var(--color-neon-violet); box-shadow: 0 0 16px var(--color-neon-violet); }
 
-.tech-node { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #67e8f9; box-shadow: 0 0 16px #22d3ee; animation: nodeBlink 2.2s ease-in-out infinite; }
+.tech-node { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--color-neon-cyan); box-shadow: 0 0 16px var(--color-neon-cyan); animation: nodeBlink 2.2s ease-in-out infinite; }
 .tech-node--1 { top: 18%; left: 18%; }
 .tech-node--2 { top: 24%; right: 16%; animation-delay: .5s; }
 .tech-node--3 { bottom: 22%; left: 14%; animation-delay: 1s; }
 .tech-node--4 { right: 20%; bottom: 16%; animation-delay: 1.5s; }
 
-.tech-status { position: absolute; left: 50%; bottom: 1.5rem; display: flex; align-items: center; gap: .55rem; padding: .6rem 1rem; color: #cbd5e1; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; background: rgba(2,6,23,.65); transform: translateX(-50%); }
-.tech-status span { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; animation: nodeBlink 1.5s ease-in-out infinite; }
+.tech-status { position: absolute; left: 50%; bottom: 1.5rem; display: flex; align-items: center; gap: .55rem; padding: .6rem 1rem; color: var(--color-text-secondary); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: rgba(6,6,11,.75); transform: translateX(-50%); }
+.tech-status span { width: 8px; height: 8px; border-radius: 50%; background: var(--color-neon-green); box-shadow: 0 0 10px var(--color-neon-green); animation: nodeBlink 1.5s ease-in-out infinite; }
 
 @keyframes orbitSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
 @keyframes corePulse { 0%,100% { transform: translate(-50%, -50%) rotate(45deg) scale(1); } 50% { transform: translate(-50%, -50%) rotate(45deg) scale(1.06); } }
 @keyframes nodeBlink { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
 @keyframes techGrid { from { background-position: 0 0; } to { background-position: 38px 38px; } }
 
+/* ============================================
+   15. MEDIA QUERIES ESPECÍFICAS
+   Ajustes finos além do Tailwind
+   ============================================ */
+
+/* Tablets */
+@media (max-width: 768px) {
+    :root {
+        --spacing-lg: 1.5rem;
+        --spacing-xl: 2rem;
+    }
+
+    h1 {
+        font-size: 2.25rem;
+        line-height: 1.2;
+    }
+
+    h2 {
+        font-size: 1.875rem;
+    }
+
+    .stat-number {
+        font-size: 2.25rem;
+    }
+
+    .stat-card::after {
+        display: none;
+    }
+}
+
+/* Smartphones pequenos */
+@media (max-width: 480px) {
+    .container-custom {
+        padding-left: var(--spacing-xs);
+        padding-right: var(--spacing-xs);
+    }
+}
+
+/* Telas grandes (HD+) */
+@media (min-width: 1920px) {
+    html {
+        font-size: 18px;
+    }
+}
+
+/* ============================================
+   16. PRINT STYLES
+   Otimização para impressão
+   ============================================ */
+@media print {
+    header, footer, .no-print, #hero-canvas {
+        display: none !important;
+    }
+
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: black;
+        background: white;
+    }
+
+    a[href]::after {
+        content: " (" attr(href) ")";
+        font-size: 90%;
+        opacity: 0.8;
+    }
+}
+
+/* ============================================
+   17. RESPONSIVE MODAL FIXES
+   ============================================ */
 @media (max-width: 640px) {
     .contact-modal { padding: .5rem; }
     .contact-modal__panel { max-height: calc(100vh - 1rem); border-radius: 1rem; }
@@ -738,4 +1206,5 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .tech-grid, .tech-core, .tech-orbit, .tech-node, .tech-status span { animation: none !important; }
     .contact-modal, .contact-modal__panel, .project-gallery-modal, .project-gallery-modal__panel { transition-duration: 1ms; }
+    .typing-cursor { animation: none !important; }
 }
