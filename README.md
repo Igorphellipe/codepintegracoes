@@ -4,9 +4,11 @@ Site institucional para pequenas empresas de serviços, com foco em buffets e ne
 
 ## Prévia local
 
-Na raiz do repositório, execute `python -m http.server 8000` e abra `http://localhost:8000/`. O site usa HTML e CSS locais, sem build ou backend. Use um servidor local, não o endereço `file://`, porque os links são relativos à raiz do site.
+Na raiz do repositório, execute `python -m http.server 8000` e abra `http://localhost:8000/`. O site usa HTML e CSS locais, sem build ou backend. Use um servidor local, não o endereço `file://`, para testar os links e recursos como no GitHub Pages.
 
 ## Publicação
+
+Veja também a [direção visual e referências](docs/DESIGN-CODEPI.md).
 
 Para o ambiente atual, veja o [guia do GitHub Pages](docs/PUBLICACAO-GITHUB-PAGES.md).
 
