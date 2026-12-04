@@ -13,3 +13,5 @@
 @media(max-width:570px){.shell{width:calc(100% - 2rem)}.bar{gap:.2rem .5rem;flex-wrap:wrap;padding:.55rem 0}.nav{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:.12rem;gap:0}.nav a{font-size:.88rem}.brand small{display:none}.card-grid,.process,.footer-grid{grid-template-columns:1fr}.project-art{height:11rem}.hero h1{font-size:clamp(2.6rem,11vw,3.5rem)}.hero-actions .button{width:100%}.flow-head{font-size:.66rem}.service-card{padding:1.15rem}}
 @media(prefers-reduced-motion:no-preference){.button,.text-link{transition:background-color 130ms,color 130ms}}
 .link-icon{flex:none;vertical-align:middle}
+
+.systems-block{margin-top:2.2rem}.systems-head{margin:0 0 1rem}.systems-head h3{font-size:1.5rem;margin-bottom:.35rem}.systems-head p{color:var(--muted)}.system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.system-card h4{font-size:1.35rem;line-height:1.15;letter-spacing:-.03em;margin:0}.system-card .project-tag{color:#345f42}@media(max-width:570px){.system-grid{grid-template-columns:1fr}}
