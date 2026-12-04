@@ -1,22 +1,15 @@
 # CodePI Integrações
 
-Site institucional para pequenas empresas de serviços, com foco inicial em buffets e negócios de eventos. Apresenta sites, cardápios digitais, sistemas e automações, com os projetos entregues Euler Passos Buffet e FestDrinks.
+Site institucional para pequenas empresas de serviços, com foco em buffets e negócios de eventos. O portfólio reúne Euler Passos Buffet, FestDrinks e o site da Profª Natália de Paula, desenvolvido pelo sócio da CodePI. Também apresenta dois sistemas entregues: Gerencia Buffet e ERP Advocacia.
 
-## Execução local
+## Prévia local
 
-```sh
-git clone https://github.com/Igorphellipe/codepintegracoes.git
-cd codepintegracoes
-python -m http.server 8000
-```
+Na raiz do repositório, execute `python -m http.server 8000` e abra `http://localhost:8000/`. O site usa HTML e CSS locais, sem build ou backend. Use um servidor local, não o endereço `file://`, porque os links são relativos à raiz do site.
 
-Abra `http://localhost:8000/`. O CSS compilado é versionado. Se alterar as classes, rode:
+## Publicação
 
-```sh
-npx --yes tailwindcss@3.4.17 -c tailwind.config.cjs -i css/tailwind.input.css -o css/tailwind.css --minify
-```
+Para o ambiente atual, veja o [guia do GitHub Pages](docs/PUBLICACAO-GITHUB-PAGES.md).
 
-O site não precisa de servidor Node, banco nem backend. O botão abre uma conversa no WhatsApp comercial **(61) 99441-3778**, sem enviar a mensagem sozinho. Não há formulário, armazenamento local de leads ou métricas de desempenho declaradas.
+Siga o [checklist para a Locaweb](docs/PUBLICACAO-LOCAWEB.md). A versão pública não precisa dos scripts e estilos legados, nem dos arquivos de projeto ou das imagens que as páginas novas não referenciam. O CTA abre o WhatsApp comercial sem enviar a mensagem sozinho.
 
-- Publicação: [checklist da Locaweb](docs/PUBLICACAO-LOCAWEB.md).
-- Perfis de revisão e atualização: [catálogo dos agentes](.agents/README.md) e [AGENTS.md](AGENTS.md).
+Para melhorias futuras, consulte o [catálogo dos agentes](.agents/README.md) e [AGENTS.md](AGENTS.md).
