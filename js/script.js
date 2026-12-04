@@ -9,7 +9,7 @@
  * 4. Typing effect
  * 5. Tilt 3D (cards)
  * 6. Header glass on scroll
- * 7. Modal / Formulário / Galeria (preservado)
+ * 7. Galeria de projetos
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -19,13 +19,6 @@ document.addEventListener('DOMContentLoaded', function () {
   const header = document.getElementById('main-header');
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
-  const contactForm = document.getElementById('contact-form');
-  const submitBtn = document.getElementById('submit-btn');
-  const formFeedback = document.getElementById('form-feedback');
-  const contactModal = document.getElementById('contact-modal');
-  const modalTriggers = document.querySelectorAll('.contact-modal-trigger, a[href="#contato"]');
-  const modalCloseButtons = document.querySelectorAll('[data-modal-close]');
-  const whatsappSubmit = document.getElementById('whatsapp-submit');
   const projectGalleryModal = document.getElementById('project-gallery-modal');
   const projectGalleryTitle = document.getElementById('project-gallery-title');
   const projectGalleryImage = document.getElementById('project-gallery-image');
@@ -461,25 +454,8 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // ==========================================
-  // 8. MODAL DO FORMULÁRIO
+  // 8. GALERIA DE PROJETOS
   // ==========================================
-  function openContactModal() {
-    if (!contactModal) return;
-    lastFocusedElement = document.activeElement;
-    contactModal.classList.add('is-open');
-    contactModal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
-    window.setTimeout(() => document.getElementById('nome')?.focus(), 320);
-  }
-
-  function closeContactModal() {
-    if (!contactModal) return;
-    contactModal.classList.remove('is-open');
-    contactModal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('modal-open');
-    if (lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus();
-  }
-
   function renderProjectSlide() {
     if (!activeProjectGallery || !projectGalleryImage || !projectGalleryCaption || !projectGalleryCounter) return;
 
@@ -522,15 +498,6 @@ document.addEventListener('DOMContentLoaded', function () {
     renderProjectSlide();
   }
 
-  modalTriggers.forEach((trigger) => {
-    trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.setAttribute('aria-controls', 'contact-modal');
-    trigger.addEventListener('click', function (event) {
-      event.preventDefault();
-      openContactModal();
-    });
-  });
-  modalCloseButtons.forEach((button) => button.addEventListener('click', closeContactModal));
   projectGalleryTriggers.forEach((trigger) => {
     trigger.addEventListener('click', function () {
       const projectKey = trigger.getAttribute('data-project-key');
@@ -541,30 +508,6 @@ document.addEventListener('DOMContentLoaded', function () {
   projectGalleryCloseButtons.forEach((button) => button.addEventListener('click', closeProjectGallery));
   projectGalleryPrev?.addEventListener('click', () => moveProjectSlide(-1));
   projectGalleryNext?.addEventListener('click', () => moveProjectSlide(1));
-
-  document.addEventListener('keydown', (event) => {
-    if (!contactModal?.classList.contains('is-open')) return;
-
-    if (event.key === 'Escape') {
-      closeContactModal();
-      return;
-    }
-
-    if (event.key === 'Tab') {
-      const focusable = [...contactModal.querySelectorAll('button, a[href], input, textarea, [tabindex]:not([tabindex="-1"])')]
-        .filter((element) => !element.disabled && element.offsetParent !== null);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-  });
 
   document.addEventListener('keydown', (event) => {
     if (!projectGalleryModal?.classList.contains('is-open')) return;
@@ -619,247 +562,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (typeof lucide !== 'undefined' && lucide?.createIcons) lucide.createIcons();
       });
     });
-  }
-
-  // ==========================================
-  // 10. MÁSCARA DE TELEFONE (BR)
-  // ==========================================
-  const telefoneInput = document.getElementById('telefone');
-
-  function formatPhoneBR(raw) {
-    const digits = String(raw || '').replace(/\D/g, '').slice(0, 11);
-    const ddd = digits.slice(0, 2);
-    const rest = digits.slice(2);
-
-    if (!digits.length) return '';
-
-    if (rest.length >= 9) {
-      const part1 = rest.slice(0, 5);
-      const part2 = rest.slice(5, 9);
-      return `(${ddd}) ${part1}${part2 ? '-' + part2 : ''}`;
-    } else {
-      const part1 = rest.slice(0, 4);
-      const part2 = rest.slice(4, 8);
-      return `(${ddd}) ${part1}${part2 ? '-' + part2 : ''}`.trim();
-    }
-  }
-
-  if (telefoneInput) {
-    telefoneInput.addEventListener('input', function (e) {
-      const el = e.target;
-      el.value = formatPhoneBR(el.value);
-    });
-
-    telefoneInput.addEventListener('paste', function (e) {
-      e.preventDefault();
-      const text = (e.clipboardData || window.clipboardData).getData('text');
-      telefoneInput.value = formatPhoneBR(text);
-    });
-  }
-
-  // ==========================================
-  // 11. VALIDAÇÃO DE FORMULÁRIO
-  // ==========================================
-  if (contactForm) {
-    contactForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
-
-      clearErrors();
-      hideFeedback();
-
-      const nomeEl = document.getElementById('nome');
-      const emailEl = document.getElementById('email');
-      const telEl = document.getElementById('telefone');
-      const msgEl = document.getElementById('mensagem');
-      const privacyEl = document.getElementById('privacy-check');
-
-      const formData = {
-        nome: (nomeEl?.value || '').trim(),
-        email: (emailEl?.value || '').trim(),
-        telefone: (telEl?.value || '').trim(),
-        mensagem: (msgEl?.value || '').trim(),
-        privacy: Boolean(privacyEl?.checked),
-        timestamp: new Date().toISOString(),
-        source: window.location.href,
-        userAgent: navigator.userAgent
-      };
-
-      let hasError = false;
-
-      if (formData.nome.length < 2) {
-        showError('nome', 'Por favor, informe seu nome completo.');
-        hasError = true;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(formData.email)) {
-        showError('email', 'Por favor, informe um e-mail válido.');
-        hasError = true;
-      }
-
-      const phoneDigits = formData.telefone.replace(/\D/g, '');
-      if (!(phoneDigits.length === 10 || phoneDigits.length === 11)) {
-        showError('telefone', 'Por favor, informe um telefone válido com DDD.');
-        hasError = true;
-      }
-
-      if (formData.mensagem.length < 10) {
-        showError('mensagem', 'Por favor, escreva uma mensagem mais detalhada (mínimo 10 caracteres).');
-        hasError = true;
-      }
-
-      if (!formData.privacy) {
-        showPrivacyError('Você precisa aceitar a política de privacidade para continuar.');
-        hasError = true;
-      }
-
-      if (hasError) {
-        showFeedback('error', 'Por favor, corrija os campos destacados acima.');
-        return;
-      }
-
-      if (submitBtn) {
-        submitBtn.classList.add('btn-loading');
-        submitBtn.disabled = true;
-      }
-
-      try {
-        saveToLocalStorage(formData);
-
-        // Simular delay de rede (remover em produção real)
-        await new Promise((resolve) => setTimeout(resolve, 1500));
-
-        showFeedback('success', 'Mensagem enviada com sucesso! Entraremos em contato em breve.');
-        contactForm.reset();
-      } catch (error) {
-        console.error('Erro:', error);
-        showFeedback('error', 'Ocorreu um erro ao enviar. Tente novamente ou contate-nos pelo WhatsApp.');
-      } finally {
-        if (submitBtn) {
-          submitBtn.classList.remove('btn-loading');
-          submitBtn.disabled = false;
-        }
-      }
-    });
-  }
-
-  // Envio direto pelo WhatsApp com os dados preenchidos no formulário.
-  if (whatsappSubmit && contactForm) {
-    whatsappSubmit.addEventListener('click', function () {
-      clearErrors();
-      hideFeedback();
-
-      const nome = (document.getElementById('nome')?.value || '').trim();
-      const email = (document.getElementById('email')?.value || '').trim();
-      const telefone = (document.getElementById('telefone')?.value || '').trim();
-      const mensagem = (document.getElementById('mensagem')?.value || '').trim();
-      const privacy = Boolean(document.getElementById('privacy-check')?.checked);
-      let hasError = false;
-
-      if (nome.length < 2) { showError('nome', 'Por favor, informe seu nome completo.'); hasError = true; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email', 'Por favor, informe um e-mail válido.'); hasError = true; }
-      if (![10, 11].includes(telefone.replace(/\D/g, '').length)) { showError('telefone', 'Por favor, informe um telefone válido com DDD.'); hasError = true; }
-      if (mensagem.length < 10) { showError('mensagem', 'Por favor, escreva uma mensagem mais detalhada (mínimo 10 caracteres).'); hasError = true; }
-      if (!privacy) { showPrivacyError('Você precisa aceitar a política de privacidade para continuar.'); hasError = true; }
-
-      if (hasError) {
-        showFeedback('error', 'Preencha os campos destacados antes de abrir o WhatsApp.');
-        contactModal?.querySelector('.error-message:not(.hidden)')?.closest('.form-group')?.querySelector('input, textarea')?.focus();
-        return;
-      }
-
-      const text = [
-        'Olá, CodePI! Gostaria de conversar sobre um projeto.',
-        '',
-        `Nome: ${nome}`,
-        `E-mail: ${email}`,
-        `Telefone: ${telefone}`,
-        '',
-        `Mensagem: ${mensagem}`
-      ].join('\n');
-
-      saveToLocalStorage({ nome, email, telefone, mensagem, privacy, timestamp: new Date().toISOString(), source: 'WhatsApp' });
-      window.open(`https://wa.me/5561982074534?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-    });
-  }
-
-  // ==========================================
-  // 12. FUNÇÕES AUXILIARES
-  // ==========================================
-  function getErrorSpan(field) {
-    if (!field) return null;
-    const group = field.closest('.form-group');
-    if (!group) return null;
-    return group.querySelector('.error-message');
-  }
-
-  function showError(fieldId, message) {
-    const field = document.getElementById(fieldId);
-    if (!field) return;
-
-    const errorSpan = getErrorSpan(field);
-
-    field.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
-    field.classList.remove('border-white/10', 'focus:border-neon-cyan', 'focus:ring-neon-cyan/20');
-
-    if (errorSpan) {
-      errorSpan.textContent = message;
-      errorSpan.classList.remove('hidden');
-    }
-  }
-
-  function showPrivacyError(message) {
-    const privacyEl = document.getElementById('privacy-check');
-    if (!privacyEl) return;
-
-    const group = privacyEl.closest('.form-group');
-    const errorSpan = group ? group.querySelector('.error-message') : null;
-
-    if (errorSpan) {
-      errorSpan.textContent = message;
-      errorSpan.classList.remove('hidden');
-    }
-  }
-
-  function clearErrors() {
-    const fields = document.querySelectorAll('#contact-form input, #contact-form textarea, #contact-form select');
-    fields.forEach((field) => {
-      field.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
-      field.classList.add('border-white/10', 'focus:border-neon-cyan', 'focus:ring-neon-cyan/20');
-    });
-
-    const errors = document.querySelectorAll('#contact-form .error-message');
-    errors.forEach((span) => {
-      span.classList.add('hidden');
-    });
-  }
-
-  function showFeedback(type, message) {
-    if (!formFeedback) return;
-
-    formFeedback.classList.remove('hidden');
-    formFeedback.textContent = message;
-
-    formFeedback.classList.remove('text-red-400', 'text-green-400');
-    if (type === 'success') {
-      formFeedback.classList.add('text-green-400');
-    } else {
-      formFeedback.classList.add('text-red-400');
-    }
-  }
-
-  function hideFeedback() {
-    if (!formFeedback) return;
-    formFeedback.classList.add('hidden');
-    formFeedback.textContent = '';
-    formFeedback.classList.remove('text-red-400', 'text-green-400');
-  }
-
-  function saveToLocalStorage(payload) {
-    const KEY = 'codeintegrações_leads';
-    const leads = JSON.parse(localStorage.getItem(KEY) || '[]');
-    leads.push(payload);
-    localStorage.setItem(KEY, JSON.stringify(leads));
   }
 
   // ==========================================
