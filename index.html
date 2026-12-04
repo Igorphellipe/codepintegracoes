@@ -5,25 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- SEO: Meta tags principais otimizadas para busca orgânica -->
-    <title>CodePIntegraçoes | Desenvolvimento Web, Sistemas e Automações n8n</title>
-    <meta name="description" content="CodePIntegraçoes - Especialistas em criação de sites, desenvolvimento de sistemas web e automações com n8n. Transforme seu negócio com tecnologia de ponta e suporte TI especializado.">
-    <meta name="keywords" content="desenvolvimento web, criação de sites, automação n8n, sistemas web, whatsapp automation, landing pages, suporte TI, tecnologia, CodePIntegraçoes">
-    <meta name="author" content="CodePIntegraçoes">
-    <meta name="robots" content="index, follow">
-    
-    <!-- SEO Local: Geo-tagging para otimização regional -->
-    <meta name="geo.region" content="BR">
-    <meta name="geo.placename" content="Brasil">
-    
-    <!-- Open Graph para compartilhamento em redes sociais -->
-    <meta property="og:title" content="CodePIntegraçoes | Tecnologia que Impulsiona seu Negócio">
-    <meta property="og:description" content="Soluções completas em desenvolvimento web, sistemas e automações inteligentes com n8n.">
+    <title>Sites e automações para empresas de serviços | CodePI Integrações</title>
+    <meta name="description" content="Sites, cardápios digitais, sistemas web e automações para buffets, empresas de eventos e prestadores de serviços. Solicite um orçamento à CodePI.">
+    <link rel="canonical" href="https://www.codepintegracoes.com.br/">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.codepintegracoes.com.br">
-    <meta property="og:image" content="http://static.photos/technology/1200x630/42">
-    
-    <!-- Favicon e ícones (placeholder) -->
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="CodePI Integrações">
+    <meta property="og:title" content="Sites e automações para empresas de serviços | CodePI Integrações">
+    <meta property="og:description" content="Sites, cardápios digitais, sistemas web e automações para buffets, empresas de eventos e prestadores de serviços. Solicite um orçamento à CodePI.">
+    <meta property="og:url" content="https://www.codepintegracoes.com.br/">
+    <meta property="og:image" content="https://www.codepintegracoes.com.br/assets/codepi-social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","@id":"https://www.codepintegracoes.com.br/#codepi","name":"CodePI Integrações","url":"https://www.codepintegracoes.com.br/","logo":"https://www.codepintegracoes.com.br/assets/FaviconCodePI.png","email":"contato@codepintegracoes.com.br","telephone":"+55 61 99441-3778"}
+    </script>
+
+    <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/favicon-16x16.png" sizes="16x16">
     <link rel="shortcut icon" href="./assets/FaviconCodePI.ico" type="image/x-icon">
     
@@ -32,44 +29,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Configuração personalizada do Tailwind para cores da marca (dark/neon) -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#00f0ff',
-                        secondary: '#e2e8f0',
-                        accent: '#a855f7',
-                        success: '#34d399',
-                        warning: '#fbbf24',
-                        neon: {
-                            cyan: '#00f0ff',
-                            violet: '#a855f7',
-                            blue: '#3b82f6',
-                            green: '#34d399',
-                            amber: '#fbbf24',
-                            pink: '#f472b6',
-                        },
-                        surface: {
-                            deep: '#06060b',
-                            base: '#0a0a12',
-                            card: '#10101a',
-                            hover: '#16162a',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Space Grotesk', 'Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    
+    <link rel="stylesheet" href="css/tailwind.css">
+    <script>document.documentElement.classList.add('js');</script>
+
     <!-- CSS customizado para animações e estilos específicos -->
     <link rel="stylesheet" href="css/style.css">
     
@@ -77,27 +39,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     
-    <!-- 
-        FUTURO: Integração com Google Analytics 4 e Meta Pixel
-        Descomente e configure quando implementar remarketing:
-        
-        <script async src="https://www.googletagmanager.com/gtag/js?id=GA_TRACKING_ID"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'GA_TRACKING_ID');
-        </script>
-        
-        Meta Pixel para rastreamento de conversões:
-        <script>
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            ...
-        </script>
-    -->
-</head>
+    </head>
 <body class="font-sans antialiased bg-surface-deep text-gray-200">
     
     <!-- 
@@ -109,7 +51,7 @@
             <nav class="flex items-center justify-between h-20" role="navigation" aria-label="Navegação principal">
                 
                 <!-- Logo: Link para home -->
-                <a href="index.html" class="flex items-center space-x-3 group" aria-label="CodePIntegraçoes - Página inicial">
+                <a href="/" class="flex items-center space-x-3 group" aria-label="CodePI Integrações - Página inicial">
                     <div class="w-11 h-11 rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(0,240,255,0.3)]">
                         <img src="./assets/FaviconCodePI.png" alt="LogoCodePI" class="w-10 h-10 rounded-lg">
                     </div>
@@ -183,23 +125,23 @@
                     <div class="space-y-8 reveal">
                         <div class="badge-neon mb-4">
                             <i data-lucide="zap" class="w-4 h-4"></i>
-                            Tecnologia de Ponta para seu Negócio
+                            Sites e automações para empresas de serviços
                         </div>
                         
                         <!-- H1 com typing effect -->
                         <h1 id="hero-heading" class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight font-heading">
-                            Transforme seu Negócio com <span class="text-gradient" id="typing-target">Soluções Digitais</span> Inteligentes
+                            Sites que facilitam o <span class="text-gradient">pedido de orçamento</span>
                         </h1>
                         
                         <p class="text-lg sm:text-xl text-gray-400 leading-relaxed max-w-lg">
-                            Desenvolvimento web profissional, sistemas personalizados e automações n8n que reduzem custos e aumentam a produtividade da sua empresa.
+                            Sites e cardápios digitais para buffets, negócios de eventos e prestadores de serviços. Integre o atendimento pelo WhatsApp e automatize tarefas repetitivas da sua operação.
                         </p>
                         
                         <!-- CTAs neon -->
                         <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                            <a href="#contato" class="btn-neon text-center">
+                            <a href="https://wa.me/5561994413778?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20um%20projeto%20para%20minha%20empresa%20de%20servi%C3%A7os." class="btn-neon text-center">
                                 <i data-lucide="rocket" class="w-5 h-5 mr-2"></i>
-                                Começar Projeto
+                                Pedir orçamento
                             </a>
                             <a href="#servicos" class="btn-neon-outline text-center">
                                 <i data-lucide="play-circle" class="w-5 h-5 mr-2"></i>
@@ -207,22 +149,14 @@
                             </a>
                         </div>
                         
-                        <!-- Social proof -->
-                        <div class="flex items-center gap-4 pt-6 text-sm text-gray-500">
-                            <div class="flex -space-x-2">
-                                <img src="assets/logo-tecvolt-120.png" alt="Cliente satisfeito" class="w-8 h-8 rounded-full border-2 border-white" loading="lazy">
-                               <a href="https://www.eulerpassosbuffet.com.br/" target="_blank"><img src="assets/euler-logo-120.png" alt="Cliente satisfeito" class="w-8 h-8 rounded-full border-2 border-white" loading="lazy"></a>
-                                <img src="http://static.photos/people/100x100/3" alt="Cliente satisfeito" class="w-8 h-8 rounded-full border-2 border-white" loading="lazy">
-                            </div>
-                            <p>+20 projetos entregues com sucesso</p>
-                        </div>
+                        <p class="text-sm text-gray-400"><a class="text-neon-cyan underline" href="/sites-para-buffet/">Veja nossa solução para buffets e eventos</a>.</p>
                     </div>
                     
                     <!-- Coluna de imagem: Ilustração/Imagem representativa -->
                     <div class="relative lg:pl-8 animate-fade-in-up delay-200">
                         <div class="relative rounded-2xl overflow-hidden shadow-2xl">
-                            <!-- Placeholder de imagem tech: substituir por imagem real da equipe ou dashboard -->
-                            <img src="assets/hero-photo-500.png" alt="Dashboard CodePIntegraçoes - Interface moderna de automação n8n" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700" loading="eager">
+                            <!-- Ilustração do serviço -->
+                            <img src="assets/hero-photo-500.png" alt="Ilustração de um painel de automação" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700" loading="eager">
                             
                             <!-- Overlay gradient -->
                             <div class="absolute inset-0 bg-gradient-to-t from-surface-deep/60 via-transparent to-transparent pointer-events-none"></div>
@@ -244,33 +178,6 @@
                         <!-- Glow decorativo -->
                         <div class="absolute -top-8 -right-8 w-32 h-32 bg-neon-cyan/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
                         <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-accent/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--
-            STATS SECTION: Contadores animados
-            Números que contam ao entrar na viewport
-        -->
-        <section class="py-16 border-y border-white/5 bg-surface-base/50" aria-label="Estatísticas">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
-                    <div class="stat-card">
-                        <div class="stat-number" data-counter="150">0</div>
-                        <div class="stat-label">Projetos Entregues</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number" data-counter="98" data-suffix="%">0</div>
-                        <div class="stat-label">Satisfação dos Clientes</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number" data-counter="500" data-suffix="+">0</div>
-                        <div class="stat-label">Automações Criadas</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number" data-counter="24" data-suffix="/7">0</div>
-                        <div class="stat-label">Suporte & Monitoramento</div>
                     </div>
                 </div>
             </div>
@@ -334,7 +241,7 @@
                             <i data-lucide="headphones" class="w-7 h-7"></i>
                         </div>
                         <h3 class="text-xl font-bold text-white mb-3 font-heading">Monitoramento TI</h3>
-                        <p class="text-gray-400 mb-4 leading-relaxed text-sm">Suporte técnico especializado, monitoramento 24/7 de servidores e infraestrutura cloud.</p>
+                        <p class="text-gray-400 mb-4 leading-relaxed text-sm">Suporte técnico e monitoramento de infraestrutura, com escopo e horários definidos em proposta.</p>
                         <a href="#contato" class="inline-flex items-center text-neon-green font-semibold text-sm hover:gap-3 gap-1 transition-all duration-300">
                             Saiba mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
@@ -378,7 +285,7 @@
                                 </div>
                                 <div>
                                     <h4 class="font-semibold text-white font-heading">Respostas Automáticas WhatsApp</h4>
-                                    <p class="text-gray-500 text-sm">Bots inteligentes que atendem clientes 24/7 com integração à base de dados</p>
+                                    <p class="text-gray-500 text-sm">Respostas iniciais, triagem de pedidos e encaminhamento para atendimento humano.</p>
                                 </div>
                             </li>
                             <li class="flex items-start gap-3">
@@ -412,12 +319,12 @@
 
         <!-- 
             BENEFÍCIOS: Glass cards com glow icons
-            Por que escolher a CodePIntegraçoes
+            Por que escolher a CodePI Integrações
         -->
         <section id="beneficios" class="py-24 relative" aria-labelledby="beneficios-heading">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                    <h2 id="beneficios-heading" class="text-3xl sm:text-4xl font-bold text-white mb-4 font-heading">Por que Escolher a CodePIntegraçoes?</h2>
+                    <h2 id="beneficios-heading" class="text-3xl sm:text-4xl font-bold text-white mb-4 font-heading">Por que Escolher a CodePI Integrações?</h2>
                     <p class="text-lg text-gray-400">Compromisso com excelência técnica e resultados mensuráveis para seu negócio.</p>
                     <div class="section-divider mt-6"></div>
                 </div>
@@ -429,7 +336,7 @@
                             <i data-lucide="clock" class="w-8 h-8"></i>
                         </div>
                         <h3 class="text-xl font-bold text-white mb-2 font-heading">Entrega Rápida</h3>
-                        <p class="text-gray-400 text-sm">Metodologia ágil garante projetos entregues no prazo com qualidade superior.</p>
+                        <p class="text-gray-400 text-sm">Escopo e etapas definidos antes do início do projeto.</p>
                     </div>
                     
                     <!-- Benefício 2 -->
@@ -437,7 +344,7 @@
                         <div class="w-16 h-16 icon-neon icon-neon-violet rounded-2xl flex items-center justify-center mb-5 mx-auto">
                             <i data-lucide="shield-check" class="w-8 h-8"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2 font-heading">Segurança Garantida</h3>
+                        <h3 class="text-xl font-bold text-white mb-2 font-heading">Boas práticas de segurança</h3>
                         <p class="text-gray-400 text-sm">Código seguro, SSL, proteção contra vulnerabilidades e backup automático.</p>
                     </div>
                     
@@ -464,7 +371,7 @@
                         <div class="w-16 h-16 icon-neon icon-neon-blue rounded-2xl flex items-center justify-center mb-5 mx-auto">
                             <i data-lucide="smartphone" class="w-8 h-8"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-2 font-heading">100% Responsivo</h3>
+                        <h3 class="text-xl font-bold text-white mb-2 font-heading">Pensado para celular</h3>
                         <p class="text-gray-400 text-sm">Sites que funcionam perfeitamente em qualquer dispositivo: desktop, tablet ou mobile.</p>
                     </div>
                     
@@ -497,42 +404,7 @@
                 
                 <!-- Grid de cards de projetos -->
                 <div class="grid sm:grid-cols-2 gap-6">
-                    <!-- Card de Projeto 1 -->
-                    <article class="project-card group reveal">
-                        <div class="relative overflow-hidden h-56 bg-surface-card">
-                            <img src="assets/projetos/gerencia-buffet/print1GerenciaBuffet.png" alt="Gerencia Buffet - Dashboard do sistema" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
-                            <div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-surface-deep/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
-                        </div>
-                        <div class="p-6 space-y-4">
-                            <h3 class="text-xl font-bold text-white font-heading">Gerencia Buffet</h3>
-                            <p class="text-gray-400 text-sm leading-relaxed">Sistema completo para gestão de eventos, contratos e agenda operacional de buffets com foco em organização e produtividade.</p>
-                            <div class="flex flex-wrap gap-2 pt-2">
-                                <span class="inline-block px-3 py-1 text-xs font-semibold bg-neon-cyan/10 text-neon-cyan rounded-full border border-neon-cyan/20">Dashboard</span>
-                                <span class="inline-block px-3 py-1 text-xs font-semibold bg-accent/10 text-accent rounded-full border border-accent/20">Gestão de Eventos</span>
-                                <span class="inline-block px-3 py-1 text-xs font-semibold bg-neon-green/10 text-neon-green rounded-full border border-neon-green/20">Financeiro</span>
-                            </div>
-                            <button type="button" class="project-view-btn btn-neon text-sm px-5 py-2.5 mt-2" data-project-key="gerencia-buffet">Visualizar projeto <i data-lucide="external-link" class="w-4 h-4 ml-2"></i></button>
-                        </div>
-                    </article>
-
-                    <!-- Card de Projeto 2 -->
-                    <article class="project-card group reveal" style="transition-delay: 100ms;">
-                        <div class="relative overflow-hidden h-56 bg-surface-card">
-                            <img src="assets/projetos/erp-advocacia/print1LucianaAdvocacia.png" alt="ERP Advocacia - Dashboard do escritório" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
-                            <div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-surface-deep/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
-                        </div>
-                        <div class="p-6 space-y-4">
-                            <h3 class="text-xl font-bold text-white font-heading">ERP Advocacia</h3>
-                            <p class="text-gray-400 text-sm leading-relaxed">Plataforma de gestão jurídica com módulos de clientes, processos, agenda, financeiro e biblioteca de modelos para escritórios de advocacia.</p>
-                            <div class="flex flex-wrap gap-2 pt-2">
-                                <span class="inline-block px-3 py-1 text-xs font-semibold bg-neon-cyan/10 text-neon-cyan rounded-full border border-neon-cyan/20">ERP Jurídico</span>
-                                <span class="inline-block px-3 py-1 text-xs font-semibold bg-accent/10 text-accent rounded-full border border-accent/20">Agenda</span>
-                                <span class="inline-block px-3 py-1 text-xs font-semibold bg-neon-green/10 text-neon-green rounded-full border border-neon-green/20">Contas a Receber</span>
-                            </div>
-                            <button type="button" class="project-view-btn btn-neon text-sm px-5 py-2.5 mt-2" data-project-key="erp-advocacia">Visualizar projeto <i data-lucide="external-link" class="w-4 h-4 ml-2"></i></button>
-                        </div>
-                    </article>
-
+                    <!-- Projetos entregues -->
                     <!-- Card de Projeto 3 -->
                     <article class="project-card group reveal" style="transition-delay: 200ms;">
                         <div class="relative overflow-hidden h-56 bg-surface-card">
@@ -547,25 +419,17 @@
                                 <span class="inline-block px-3 py-1 text-xs font-semibold bg-accent/10 text-accent rounded-full border border-accent/20">Responsivo</span>
                                 <span class="inline-block px-3 py-1 text-xs font-semibold bg-neon-green/10 text-neon-green rounded-full border border-neon-green/20">Conversão</span>
                             </div>
-                            <button type="button" class="project-view-btn btn-neon text-sm px-5 py-2.5 mt-2" data-project-key="landing-page-euler">Visualizar projeto <i data-lucide="external-link" class="w-4 h-4 ml-2"></i></button>
+                            <a class="btn-neon text-sm px-5 py-2.5 inline-flex" href="/projetos/euler-passos-buffet/">Ver estudo de caso</a>
                         </div>
                     </article>
 
-                    <!-- Card de Projeto 4 -->
-                    <article class="project-card group reveal" style="transition-delay: 300ms;">
-                        <div class="relative overflow-hidden h-56 bg-surface-card">
-                            <img src="assets/projetos/landing-page-euler/landing4.png" alt="Cardápio digital Euler Passos Buffet" class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-700" loading="lazy">
-                            <div class="absolute inset-0 bg-gradient-to-t from-surface-deep via-surface-deep/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
-                        </div>
+                    <!-- FestDrinks -->
+                    <article class="project-card group reveal">
                         <div class="p-6 space-y-4">
-                            <h3 class="text-xl font-bold text-white font-heading">Cardápio Digital Euler</h3>
-                            <p class="text-gray-400 text-sm leading-relaxed">Experiência digital integrada à landing page para destacar cardápios, galeria e canais de orçamento do buffet.</p>
-                            <div class="flex flex-wrap gap-2 pt-2">
-                                <span class="inline-block px-3 py-1 text-xs font-semibold bg-neon-cyan/10 text-neon-cyan rounded-full border border-neon-cyan/20">Cardápios</span>
-                                <span class="inline-block px-3 py-1 text-xs font-semibold bg-accent/10 text-accent rounded-full border border-accent/20">Galeria</span>
-                                <span class="inline-block px-3 py-1 text-xs font-semibold bg-neon-green/10 text-neon-green rounded-full border border-neon-green/20">Orçamento</span>
-                            </div>
-                            <button type="button" class="project-view-btn btn-neon text-sm px-5 py-2.5 mt-2" data-project-key="landing-page-euler">Visualizar projeto <i data-lucide="external-link" class="w-4 h-4 ml-2"></i></button>
+                            <p class="text-sm font-semibold text-neon-cyan">Coquetelaria para eventos</p>
+                            <h3 class="text-xl font-bold text-white font-heading">FestDrinks</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Site com carta de drinks, seleção de favoritos e um fluxo de orçamento que prepara o pedido para o WhatsApp.</p>
+                            <a class="btn-neon text-sm px-5 py-2.5 inline-flex" href="/projetos/festdrinks/">Ver estudo de caso</a>
                         </div>
                     </article>
                 </div>
@@ -573,7 +437,7 @@
                 <!-- CTA para mais projetos -->
                 <div class="text-center pt-12 reveal">
                     <p class="text-lg text-gray-400 mb-6">Quer ver mais projetos ou conversar sobre sua ideia?</p>
-                    <a href="#contato" class="btn-neon inline-flex">
+                    <a href="https://wa.me/5561994413778?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20um%20projeto%20para%20minha%20empresa%20de%20servi%C3%A7os." class="btn-neon inline-flex">
                         <i data-lucide="rocket" class="w-5 h-5 mr-2"></i>
                         Iniciar Projeto Agora
                     </a>
@@ -623,11 +487,11 @@
                         <div>
                             <span class="badge-neon mb-4 inline-flex">Fale Conosco</span>
                             <h2 id="contato-heading" class="text-3xl sm:text-4xl font-bold text-white mb-4 font-heading">Vamos Transformar sua Ideia em Realidade</h2>
-                            <p class="text-gray-400 text-lg">Escolha o canal que preferir. Nossa equipe entrará em contato em até 24 horas úteis.</p>
-                            <button type="button" class="contact-modal-trigger btn-neon mt-6 inline-flex" aria-haspopup="dialog" aria-controls="contact-modal">
-                                <i data-lucide="message-square-text" class="w-5 h-5 mr-2"></i>
-                                Abrir formulário
-                            </button>
+                            <p class="text-gray-400 text-lg">Conte qual serviço sua empresa oferece e o que você quer melhorar. O link abre o WhatsApp; você decide quando enviar a mensagem.</p>
+                            <a href="https://wa.me/5561994413778?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20um%20projeto%20para%20minha%20empresa%20de%20servi%C3%A7os." class="btn-neon mt-6 inline-flex">
+                                <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i>
+                                Solicitar orçamento pelo WhatsApp
+                            </a>
                         </div>
                         
                         <!-- Info de contato -->
@@ -637,8 +501,8 @@
                                     <i data-lucide="map-pin" class="w-5 h-5"></i>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-gray-500 uppercase tracking-wider">Localização</p>
-                                    <p class="font-semibold text-white text-sm">Brasília, DF - Brasil</p>
+                                    <p class="text-xs text-gray-500 uppercase tracking-wider">Região de atendimento</p>
+                                    <p class="font-semibold text-white text-sm">Brasília e Entorno</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-4 glass-card p-4 rounded-xl">
@@ -647,7 +511,7 @@
                                 </div>
                                 <div>
                                     <p class="text-xs text-gray-500 uppercase tracking-wider">Telefone/WhatsApp</p>
-                                    <p class="font-semibold text-white text-sm">(61) 98207-4534</p>
+                                    <p class="font-semibold text-white text-sm">(61) 99441-3778</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-4 glass-card p-4 rounded-xl lg:col-span-2">
@@ -656,7 +520,7 @@
                                 </div>
                                 <div>
                                     <p class="text-xs text-gray-500 uppercase tracking-wider">E-mail</p>
-                                    <p class="font-semibold text-white text-sm">contato@codepintegracoes.com.br</p>
+                                    <a class="font-semibold text-white text-sm underline" href="mailto:contato@codepintegracoes.com.br">contato@codepintegracoes.com.br</a>
                                 </div>
                             </div>
                         </div>
@@ -680,100 +544,6 @@
             </div>
         </section>
 
-        <!-- Modal do formulário de contato -->
-        <div id="contact-modal" class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true">
-            <div class="contact-modal__backdrop" data-modal-close></div>
-            <div class="contact-modal__panel" role="document">
-                <div class="contact-modal__header">
-                    <div>
-                        <span class="text-neon-cyan text-sm font-bold uppercase tracking-wider">Fale com a CodePI</span>
-                        <h2 id="contact-modal-title" class="text-2xl sm:text-3xl font-bold text-white mt-1 font-heading">Conte-nos sobre seu projeto</h2>
-                    </div>
-                    <button type="button" class="contact-modal__close" data-modal-close aria-label="Fechar formulário">
-                        <i data-lucide="x" class="w-6 h-6"></i>
-                    </button>
-                </div>
-                <div class="contact-modal__body">
-                        <form id="contact-form" class="space-y-5" novalidate>
-                            <!-- Nome -->
-                            <div class="form-group">
-                                <label for="nome" class="block text-sm font-semibold text-gray-300 mb-2">Nome completo *</label>
-                                <input type="text" id="nome" name="nome" required
-                                    class="w-full px-4 py-3 rounded-lg border border-white/10 bg-white/5 focus:border-neon-cyan focus:ring-2 focus:ring-neon-cyan/20 outline-none transition-all text-white placeholder-gray-600"
-                                    placeholder="Seu nome completo">
-                                <span class="error-message text-red-400 text-sm hidden">Por favor, informe seu nome.</span>
-                            </div>
-                            
-                            <!-- Email -->
-                            <div class="form-group">
-                                <label for="email" class="block text-sm font-semibold text-gray-300 mb-2">E-mail *</label>
-                                <input type="email" id="email" name="email" required
-                                    class="w-full px-4 py-3 rounded-lg border border-white/10 bg-white/5 focus:border-neon-cyan focus:ring-2 focus:ring-neon-cyan/20 outline-none transition-all text-white placeholder-gray-600"
-                                    placeholder="seu@email.com">
-                                <span class="error-message text-red-400 text-sm hidden">Por favor, informe um e-mail válido.</span>
-                            </div>
-                            
-                            <!-- Telefone -->
-                            <div class="form-group">
-                                <label for="telefone" class="block text-sm font-semibold text-gray-300 mb-2">Telefone/WhatsApp *</label>
-                                <input type="tel" id="telefone" name="telefone" required maxlength="15"
-                                    class="w-full px-4 py-3 rounded-lg border border-white/10 bg-white/5 focus:border-neon-cyan focus:ring-2 focus:ring-neon-cyan/20 outline-none transition-all text-white placeholder-gray-600"
-                                    placeholder="(11) 99999-9999">
-                                <span class="error-message text-red-400 text-sm hidden">Por favor, informe seu telefone.</span>
-                            </div>
-                            
-                            <!-- Mensagem -->
-                            <div class="form-group">
-                                <label for="mensagem" class="block text-sm font-semibold text-gray-300 mb-2">Mensagem *</label>
-                                <textarea id="mensagem" name="mensagem" required rows="4"
-                                    class="w-full px-4 py-3 rounded-lg border border-white/10 bg-white/5 focus:border-neon-cyan focus:ring-2 focus:ring-neon-cyan/20 outline-none transition-all text-white placeholder-gray-600 resize-none"
-                                    placeholder="Descreva seu projeto ou dúvida..."></textarea>
-                                <span class="error-message text-red-400 text-sm hidden">Por favor, escreva uma mensagem.</span>
-                            </div>
-                            
-                            <!-- Checkbox LGPD -->
-                            <div class="form-group">
-                                <label class="flex items-start gap-3 cursor-pointer group">
-                                    <input type="checkbox" id="privacy-check" name="privacy" required
-                                        class="w-5 h-5 mt-0.5 rounded border-white/20 bg-white/5 text-neon-cyan focus:ring-neon-cyan cursor-pointer">
-                                    <span class="text-sm text-gray-400 leading-relaxed">
-                                        Li e concordo com a <a href="pages/politica-privacidade.html" target="_blank" class="text-neon-cyan hover:underline font-semibold">Política de Privacidade</a> 
-                                        e autorizo o uso dos meus dados para contato e envio de propostas. *
-                                    </span>
-                                </label>
-                                <span class="error-message text-red-400 text-sm hidden block mt-1">Você deve aceitar a Política de Privacidade para continuar.</span>
-                            </div>
-                            
-                            <!-- Ações de envio -->
-                            <div class="grid sm:grid-cols-2 gap-3">
-                                <button type="submit" id="submit-btn"
-                                    class="w-full py-4 btn-neon rounded-lg flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
-                                    <span>Enviar Mensagem</span>
-                                    <i data-lucide="send" class="w-5 h-5"></i>
-                                </button>
-                                <button type="button" id="whatsapp-submit"
-                                    class="w-full py-4 bg-emerald-500/20 text-emerald-400 font-bold rounded-lg hover:bg-emerald-500/30 border border-emerald-500/30 hover:border-emerald-400 transform hover:scale-[1.02] transition-all shadow-lg flex items-center justify-center gap-2">
-                                    <span>Enviar pelo WhatsApp</span>
-                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
-                                </button>
-                            </div>
-                            
-                            <!-- Mensagem de feedback -->
-                            <div id="form-feedback" class="hidden p-4 rounded-lg text-center font-semibold"></div>
-                            
-                            <!-- 
-                                NOTA TÉCNICA: Integrações Futuras
-                                Este formulário está preparado para receber:
-                                1. Integração com n8n: Enviar dados via webhook para automação
-                                2. Meta Pixel: Evento 'Lead' para remarketing no Facebook/Instagram
-                                3. Google Ads: Evento de conversão para campanhas pagas
-                                4. CRM: POST para API de CRM (HubSpot, Pipedrive, etc.)
-                                5. Backend PHP: Action="processa_form.php" method="POST"
-                            -->
-                        </form>
-                </div>
-            </div>
-        </div>
     </main>
 
     <!-- 
@@ -786,23 +556,12 @@
                 <div class="space-y-4">
                     <div class="flex items-center space-x-2 mb-4">
                         <img src="./assets/FaviconCodePI.png" alt="LogoCodePI" class="w-10 h-10 rounded-lg">
-                        <span class="text-xl font-bold text-white font-heading">CodePIntegraçoes</span>
+                        <span class="text-xl font-bold text-white font-heading">CodePI Integrações</span>
                     </div>
                     <p class="text-sm text-gray-500 leading-relaxed">
                         Transformando negócios através da tecnologia. Soluções digitais inteligentes, automações e suporte técnico especializado.
                     </p>
-                    <!-- Social links -->
-                    <div class="flex gap-3 pt-2">
-                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/8 flex items-center justify-center hover:bg-neon-cyan/10 hover:border-neon-cyan/30 hover:text-neon-cyan text-gray-500 transition-all duration-300" aria-label="LinkedIn">
-                            <i data-lucide="linkedin" class="w-5 h-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/8 flex items-center justify-center hover:bg-accent/10 hover:border-accent/30 hover:text-accent text-gray-500 transition-all duration-300" aria-label="Instagram">
-                            <i data-lucide="instagram" class="w-5 h-5"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/8 flex items-center justify-center hover:bg-white/10 hover:border-white/20 hover:text-white text-gray-500 transition-all duration-300" aria-label="GitHub">
-                            <i data-lucide="github" class="w-5 h-5"></i>
-                        </a>
-                    </div>
+                    <a class="text-sm text-neon-cyan underline" href="https://github.com/Igorphellipe/codepintegracoes">Repositório no GitHub</a>
                 </div>
                 
                 <!-- Coluna 2: Links rápidos -->
@@ -821,10 +580,10 @@
                 <div>
                     <h4 class="text-white font-bold mb-4 font-heading">Serviços</h4>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="#" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">Desenvolvimento Web</a></li>
-                        <li><a href="#" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">Sistemas Personalizados</a></li>
-                        <li><a href="#" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">Automação WhatsApp</a></li>
-                        <li><a href="#" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">Suporte TI</a></li>
+                        <li><a href="/sites-para-buffet/" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">Desenvolvimento Web</a></li>
+                        <li><a href="#servicos" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">Sistemas Personalizados</a></li>
+                        <li><a href="#automation" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">Automação WhatsApp</a></li>
+                        <li><a href="#servicos" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">Suporte TI</a></li>
                     </ul>
                 </div>
                 
@@ -833,27 +592,25 @@
                     <h4 class="text-white font-bold mb-4 font-heading">Legal</h4>
                     <ul class="space-y-2 text-sm">
                         <li><a href="pages/politica-privacidade.html" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">Política de Privacidade</a></li>
-                        <li><a href="#" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">Termos de Uso</a></li>
-                        <li><a href="#" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">LGPD - Direitos do Titular</a></li>
+                        <li><a href="/pages/politica-privacidade.html#direitos" class="text-gray-500 hover:text-neon-cyan transition-colors duration-300">LGPD - Direitos do Titular</a></li>
                     </ul>
                     <p class="mt-4 text-xs text-gray-600">
-                        © 2024 CodePIntegraçoes.<br>Todos os direitos reservados.<br>
-                        CNPJ: 00.000.000/0001-00
+                        © CodePI Integrações.
                     </p>
                 </div>
             </div>
             
             <!-- Bottom bar -->
             <div class="border-t border-white/5 pt-8 text-center">
-                <p class="text-sm text-gray-600">Desenvolvido com <span class="text-neon-cyan">&#9889;</span> pela <span class="text-gradient font-semibold">CodePIntegraçoes</span> | Tecnologia de Ponta</p>
+                <p class="text-sm text-gray-600">Desenvolvido com <span class="text-neon-cyan">&#9889;</span> pela <span class="text-gradient font-semibold">CodePI Integrações</span> | Tecnologia de Ponta</p>
             </div>
         </div>
     </footer>
 
     <!-- Lucide Icons: Inicialização -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <script>
-        lucide.createIcons();
+        window.lucide?.createIcons();
     </script>
     
     <!-- JavaScript principal -->
