@@ -1,13 +1,25 @@
 # Publicação estática na Locaweb
 
-1. Revise e teste a branch candidata. Antes de publicar, confirme que o e-mail de contato funciona e valide a política de privacidade com os procedimentos reais da empresa.
-2. Importe a branch na hospedagem ou envie apenas os arquivos públicos ao diretório do site indicado pelo painel. A raiz pública deve conter `index.html`, `robots.txt`, `sitemap.xml`, `assets/`, `css/codepi.css`, `pages/`, `sites-para-buffet/` e `projetos/`. Não envie `.git`, `.agents`, documentação, configurações de build nem dependências; envie apenas as imagens referenciadas pelo HTML em `assets/` (logo, imagem social e captura do Euler).
-3. Em prévia, confirme: home reestruturada, páginas de serviço e projetos, imagem social, política, navegação móvel, links para as páginas e abertura do WhatsApp do número 5561994413778 sem disparar mensagem. Se a prévia for pública, impeça indexação no ambiente de homologação.
-4. Faça backup da versão anterior. Confirme o certificado e os apontamentos no painel. Use `https://www.codepintegracoes.com.br/` como endereço principal e configure redirecionamento permanente da versão sem `www` e de HTTP para HTTPS por meio da hospedagem. Se escolher outro endereço principal, corrija antes os canonicals, Open Graph, JSON-LD, sitemap e robots.
-5. Verifique as URLs em produção e o retorno do WhatsApp. Abra `https://www.codepintegracoes.com.br/sitemap.xml`, confirme as rotas e envie o sitemap na propriedade do domínio no Search Console. Em caso de falha, restaure a publicação anterior e preserve as configurações DNS válidas.
+Produção planejada: https://www.codepintegracoes.com.br/. A CodePI é um site estático; não há build, backend nem banco para publicar.
 
-## Diagnóstico do domínio em 04/12/2026
+## 1. Preparar a versão
 
-A branch `main` do GitHub recebeu o merge, mas não houve execução de workflow para esse commit. O domínio próprio aponta para a Locaweb e retornou HTTP 403 na verificação pública. O endereço `igorphellipe.github.io/codepintegracoes/` respondeu com a versão anterior. São endereços distintos. No painel da Locaweb, confirme a instalação vinculada ao domínio e a pasta pública correta; o `index.html` deve ficar diretamente nessa pasta, não em uma subpasta adicional. Valide a publicação antes de decidir se automatiza os próximos envios com [GitHub Actions e FTP na Locaweb](https://www.locaweb.com.br/ajuda/wiki/github-actions-ftp-hospedagem-compartilhada-locaweb/).
+- Na raiz do clone, confira `git status --short`, `git diff` e `git diff --check`. Inclua arquivos novos de demonstração e `js/proof-zoom.js`, além dos HTML, metadados e sitemap. Não inclua alterações não relacionadas.
+- Confira o e-mail de contato e a política de privacidade com os procedimentos reais da empresa. Teste a home, a página para buffets, os cinco cases, as galerias ampliáveis e os links de WhatsApp sem enviar mensagens.
+- Se quiser uma prévia pública antes da produção, siga o [guia do GitHub Pages](PUBLICACAO-GITHUB-PAGES.md). A prévia não substitui o domínio principal.
 
-Os links internos são relativos, para funcionar também numa prévia em subpasta. Canonical, compartilhamento e sitemap continuam apontando ao domínio oficial, não ao endereço de prévia.
+## 2. Publicar na Locaweb
+
+- No painel, confirme o site ao qual `codepintegracoes.com.br` e `www` estão associados e identifique a pasta pública indicada para essa instalação. Faça backup da versão atual e teste no endereço alternativo da hospedagem, se disponível.
+- Envie os arquivos necessários por [WebFTP no painel HTTPS](https://www.locaweb.com.br/ajuda/wiki/como-acessar-o-webftp-hospedagem-de-sites/) ou por transporte criptografado suportado pelo plano. Não use FTP simples.
+- Na raiz pública devem ficar `index.html`, `robots.txt`, `sitemap.xml` e as pastas `assets/`, `css/`, `js/`, `pages/`, `sites-para-buffet/` e `projetos/`, preservando os caminhos. Inclua `css/codepi.css`, `js/scroll-reveal.js`, `js/proof-zoom.js`, as imagens referenciadas em `assets/portfolio-provas/`, o favicon e a imagem social. Não inclua `.git`, `.agents`, `docs`, credenciais, dependências nem arquivos de configuração de desenvolvimento.
+- O `index.html` deve ficar diretamente na pasta pública, não dentro de outra pasta chamada `codepintegracoes`. Não troque DNS por tentativa: o domínio já apontava para a Locaweb na verificação de 08/12/2026.
+- Confirme o certificado e que HTTP e a versão sem `www` redirecionam permanentemente para a URL HTTPS com `www`, preservando caminhos. Se houver regressão, restaure o backup ou reverta o commit da publicação; não faça reset forçado.
+
+## 3. Validar o SEO em produção
+
+- Antes do Search Console, confirme HTTP 200 na home, nas páginas dos cases, no CSS e JavaScript, em `/robots.txt` e em `/sitemap.xml`. Teste as duas galerias, o WhatsApp e as imagens sociais. O sitemap contém sete rotas indexáveis; a política permanece acessível no rodapé e tem `noindex, follow`.
+- Na propriedade do domínio oficial, [envie o sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=pt-br) e use a [Inspeção de URL](https://support.google.com/webmasters/answer/9012289?hl=pt-br) para testar home e `/sites-para-buffet/`. Não envie o sitemap da prévia `github.io`.
+- Depois da publicação, acompanhe indexação, impressões, cliques e consultas no Search Console, com foco em home e página para buffets. Compare desempenho móvel com PageSpeed Insights e conte pedidos de orçamento qualificados no seu atendimento. Clique no WhatsApp não comprova mensagem enviada. Sem analytics ou pixels novos nesta entrega.
+
+Em 08/12/2026, o DNS já apontava para a Locaweb, mas o domínio oficial e a versão com `www` retornavam HTTP 403. A causa não foi confirmada. A prévia do GitHub Pages ainda exibia uma versão antiga. Nenhuma configuração foi alterada durante a validação.

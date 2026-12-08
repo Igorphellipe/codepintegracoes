@@ -43,3 +43,13 @@ html.has-scroll-reveal [data-reveal].is-visible{opacity:1;transform:translate3d(
 .proof-screen{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
 .proof-screen img{width:100%;height:auto}
 @media(max-width:760px){.proof-grid{grid-template-columns:1fr}.proof-grid li{width:min(100%,30rem)}}
+
+/* Ampliação das imagens nos estudos de caso. */
+.proof-zoom{width:min(96vw,82rem);max-width:none;max-height:94vh;max-height:94dvh;margin:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+.proof-zoom::backdrop{background:rgba(8,11,38,.85)}
+.proof-zoom__bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.5rem .75rem;border-bottom:1px solid var(--line)}
+.proof-zoom__bar h2{font-size:clamp(.95rem,2.8vw,1.35rem);text-wrap:wrap;overflow-wrap:anywhere}
+.proof-zoom__close{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--deep);color:#fff;font:400 1.8rem/1 sans-serif;cursor:pointer}
+.proof-zoom__close:hover{background:var(--accent)}
+.proof-zoom__image{display:block;width:auto;max-width:100%;max-height:76vh;max-height:76dvh;height:auto;margin-inline:auto;object-fit:contain}
+html:has(.proof-zoom[open]){overflow:hidden}
