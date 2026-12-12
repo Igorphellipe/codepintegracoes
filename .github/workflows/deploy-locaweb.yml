@@ -2,7 +2,7 @@ name: CodePI - publicar na Locaweb
 
 on:
   push:
-    branches: [main]
+    branches: [main, deploy/codepi-sftp-locaweb]
   workflow_dispatch:
 
 permissions:
