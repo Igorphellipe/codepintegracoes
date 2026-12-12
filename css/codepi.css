@@ -53,3 +53,28 @@ html.has-scroll-reveal [data-reveal].is-visible{opacity:1;transform:translate3d(
 .proof-zoom__close:hover{background:var(--accent)}
 .proof-zoom__image{display:block;width:auto;max-width:100%;max-height:76vh;max-height:76dvh;height:auto;margin-inline:auto;object-fit:contain}
 html:has(.proof-zoom[open]){overflow:hidden}
+
+/* Blog: usa os tokens da identidade do site. */
+.blog-hero h1 {max-width: 23ch; font-size: clamp(2rem, 5.2vw, 3.65rem); overflow-wrap: anywhere}
+.blog-list-title {margin: 1.55rem 0 1rem}
+.blog-grid {align-items: stretch}
+.blog-card {display: flex; flex-direction: column}
+.blog-cover {display: grid; place-items: center; background: var(--tint); border-bottom: 1px solid var(--line); aspect-ratio: 16/9; overflow: hidden}
+.blog-cover img {width: 100%; height: 100%; object-fit: cover; object-position: top center}
+.blog-cover-steps {display: flex; align-items: center; justify-content: center; flex-wrap: wrap; box-sizing: border-box; gap: .38rem; padding: .6rem; color: var(--deep); font-size: clamp(.7rem, 1.6vw, .96rem); font-weight: 750}
+.blog-cover-steps span {padding: .28rem .45rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--paper)}
+.blog-card-body {display: flex; flex: 1; flex-direction: column; gap: .6rem; padding: 1.2rem}
+.blog-card-body p:last-child {color: var(--muted)}
+.blog-card-body h3 a {display: inline-flex; min-height: 44px; align-items: center; text-decoration-thickness: .08em; text-underline-offset: .18em}
+.blog [aria-current="page"] {font-weight: 750}
+.blog-page .nav [aria-current="page"] {text-decoration: underline; text-underline-offset: .28em}
+.blog-prose {margin-inline: auto; font-size: 1rem; line-height: 1.7}
+.blog-prose p + p, .blog-prose ul, .blog-proof, .blog-example {margin-top: .85rem}
+.blog-prose li + li {margin-top: .45rem}
+.blog-prose .blog-byline {color: var(--muted); font-size: .88rem; margin-bottom: .95rem}
+.blog-example {padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint)}
+.blog-proof img {display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius)}
+.blog-proof--portrait {max-width: 22rem}
+.blog-proof figcaption {font-size: .86rem; color: var(--muted); margin-top: .5rem}
+.blog-related {margin-top: 1.6rem}
+@media (max-width: 350px) {.blog-page .nav {justify-content: flex-start; gap: 0 .8rem}}
