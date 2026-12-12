@@ -2,7 +2,7 @@ name: CodePI - publicar na Locaweb
 
 on:
   push:
-    branches: [main, deploy/codepi-sftp-locaweb]
+    branches: [main, deploy/codepi-sftp-locaweb, deploy/incluir-blog-no-pacote]
   workflow_dispatch:
 
 permissions:
@@ -31,13 +31,13 @@ jobs:
               "css/codepi.css", "js/proof-zoom.js", "js/scroll-reveal.js",
               "assets/FaviconCodePI.ico", "assets/FaviconCodePI.png", "assets/LogoCodePI.png",
               "assets/codepi-social.png", "assets/favicon-16x16.png",
-              "pages/politica-privacidade.html", "sites-para-buffet/index.html",
+              "pages/politica-privacidade.html", "sites-para-buffet/index.html", "blog/index.html",
           }
           if not obrigatorios <= tracked:
               raise SystemExit(f"Arquivos obrigatórios ausentes: {sorted(obrigatorios - tracked)}")
           files = obrigatorios | {
               p for p in tracked
-              if re.fullmatch(r"projetos/[a-z0-9-]+/index\.html|assets/portfolio-provas/[a-z0-9-]+\.webp", p)
+              if re.fullmatch(r"(?:projetos|blog)/[a-z0-9-]+/index\.html|assets/portfolio-provas/[a-z0-9-]+\.webp", p)
           }
           out = Path("codepi-public")
           out.mkdir()
