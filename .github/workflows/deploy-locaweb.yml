@@ -1,0 +1,113 @@
+name: CodePI - publicar na Locaweb
+
+on:
+  push:
+    branches: [main, deploy/codepi-sftp-locaweb]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codepi-locaweb
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Montar e validar a versão pública
+        run: |
+          python3 - <<'PY'
+          import re, shutil, subprocess, xml.etree.ElementTree as ET
+          from pathlib import Path
+          tracked = set(subprocess.check_output(["git", "ls-files", "-z"], encoding="utf-8").split("\0"))
+          obrigatorios = {
+              "index.html", "robots.txt", "sitemap.xml",
+              "css/codepi.css", "js/proof-zoom.js", "js/scroll-reveal.js",
+              "assets/FaviconCodePI.ico", "assets/FaviconCodePI.png", "assets/LogoCodePI.png",
+              "assets/codepi-social.png", "assets/favicon-16x16.png",
+              "pages/politica-privacidade.html", "sites-para-buffet/index.html",
+          }
+          if not obrigatorios <= tracked:
+              raise SystemExit(f"Arquivos obrigatórios ausentes: {sorted(obrigatorios - tracked)}")
+          files = obrigatorios | {
+              p for p in tracked
+              if re.fullmatch(r"projetos/[a-z0-9-]+/index\.html|assets/portfolio-provas/[a-z0-9-]+\.webp", p)
+          }
+          out = Path("codepi-public")
+          out.mkdir()
+          for path in sorted(files):
+              src = Path(path)
+              if src.is_symlink() or any(p.is_symlink() for p in src.parents):
+                  raise SystemExit(f"Link simbólico não permitido: {path}")
+              dst = out / path
+              dst.parent.mkdir(exist_ok=True, parents=True)
+              shutil.copyfile(src, dst)
+          from urllib.parse import urlsplit
+          locs = ET.parse(out / "sitemap.xml").findall(".//{*}loc")
+          if not locs:
+              raise SystemExit("Sitemap vazio")
+          for loc in locs:
+              url = urlsplit(loc.text or "")
+              route = url.path.lstrip("/")
+              if not route or route.endswith("/"):
+                  route += "index.html"
+              if (url.scheme, url.netloc) != ("https", "www.codepintegracoes.com.br") or route not in files:
+                  raise SystemExit(f"Rota do sitemap fora do pacote: {loc.text}")
+          print(f"Pacote validado: {len(files)} arquivos; {len(locs)} URLs no sitemap.")
+          PY
+      - name: Enviar à Locaweb por SFTP
+        if: github.ref == 'refs/heads/main' && vars.LOCAWEB_AUTO_DEPLOY == 'true'
+        env:
+          SSH_HOST: ${{ vars.LOCAWEB_SFTP_HOST }}
+          SSH_USER: ${{ vars.LOCAWEB_SFTP_USER }}
+          SSH_PORT: ${{ vars.LOCAWEB_SFTP_PORT || '22' }}
+          SSH_TARGET: ${{ vars.LOCAWEB_SFTP_TARGET || 'public_html' }}
+          SSH_PRIVATE_KEY: ${{ secrets.LOCAWEB_SFTP_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.LOCAWEB_SFTP_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$SSH_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]+$ ]]
+          [[ "$SSH_USER" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]]
+          [[ "$SSH_PORT" =~ ^[0-9]+$ ]]
+          [[ "$SSH_TARGET" =~ ^/?([a-zA-Z0-9_-]+/)*public_html/?$ ]]
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
+          state="$(mktemp -d)"
+          trap 'rm -f "$state/key" "$state/known_hosts" "$state/batch"; rmdir "$state"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$state/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$state/known_hosts"
+          unset SSH_PRIVATE_KEY SSH_KNOWN_HOSTS
+          export BATCH="$state/batch"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          local = Path("codepi-public")
+          paths = sorted(p.relative_to(local).as_posix() for p in local.rglob("*") if p.is_file())
+          dirs = sorted(p.relative_to(local).as_posix() for p in local.rglob("*") if p.is_dir())
+          tmp = ".codepi-deploy-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+          with open(os.environ["BATCH"], "w", encoding="ascii") as f:
+              f.write(f"cd {os.environ['SSH_TARGET']}\n")
+              for d in sorted(dirs, key=lambda d: (d.count("/"), d)):
+                  f.write(f"-mkdir {d}\n")
+              for p in sorted(paths, key=lambda p: (p == "index.html", p.endswith(".html"), p)):
+                  dest = Path(p).with_name(tmp + "-" + Path(p).name).as_posix()
+                  f.write(f"put {local.as_posix()}/{p} {dest}\nrename {dest} {p}\n")
+          PY
+          sftp -b "$state/batch" -P "$SSH_PORT" -i "$state/key" \
+            -oBatchMode=yes -oIdentitiesOnly=yes -oStrictHostKeyChecking=yes \
+            -oUserKnownHostsFile="$state/known_hosts" "$SSH_USER@$SSH_HOST"
+      - name: Conferir publicação e sitemap
+        if: github.ref == 'refs/heads/main' && vars.LOCAWEB_AUTO_DEPLOY == 'true'
+        run: |
+          set -euo pipefail
+          site=https://www.codepintegracoes.com.br
+          curl --fail --silent --show-error --max-time 20 "$site/" | cmp - codepi-public/index.html
+          curl --fail --silent --show-error --max-time 20 "$site/sitemap.xml" | cmp - codepi-public/sitemap.xml
+          curl --fail --silent --show-error --max-time 20 "$site/css/codepi.css" | cmp - codepi-public/css/codepi.css
